@@ -3,8 +3,8 @@
  *
  * One shared engine, one scene builder per event (./events/*). The builder
  * makes a lit scene from primitives; the engine prints it through the same
- * halftone pass as the home hero (theme primary + dark key plate, grain), pins
- * it for a long scroll and feeds the builder the scroll progress p (0..1).
+ * halftone pass as the home hero (theme primary + dark key plate, grain), keeps
+ * it in a horizontal reel and feeds the builder its scroll progress p (0..1).
  *
  * Follows the hard-won rules: scene rendered at dot resolution, 60 fps cap,
  * time-based easing, renders only while visible (loader.ts), positions cached
@@ -24,7 +24,7 @@ export interface BuildContext {
 }
 
 export interface FrameState {
-  /** Smoothed scroll progress through the pinned section, 0..1. */
+  /** Smoothed horizontal scroll progress through the scene, 0..1. */
   p: number;
   /** Seconds since mount. */
   t: number;
@@ -125,13 +125,13 @@ export async function mountEventScene(host: HTMLElement, builder: EventBuilder, 
   };
   refreshColours();
 
-  // Cached geometry: section top (page coords) and pinned span.
+  const scroller = host.closest('[data-event-scroll]') as HTMLElement;
+  // Horizontal scene progress starts on the animated opening.
   let top = 0;
   let span = 1;
   const measure = () => {
-    const r = host.getBoundingClientRect();
-    top = r.top + scrollY;
-    span = Math.max(1, r.height - stage.offsetHeight);
+    top = 0;
+    span = Math.max(1, host.offsetWidth - scroller.clientWidth);
   };
   const resize = () => {
     const { width, height } = stage.getBoundingClientRect();
@@ -153,7 +153,7 @@ export async function mountEventScene(host: HTMLElement, builder: EventBuilder, 
   ro.observe(host);
   resize();
 
-  const progress = () => clamp01((scrollY - top) / span);
+  const progress = () => clamp01((scroller.scrollLeft - top) / span);
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return;

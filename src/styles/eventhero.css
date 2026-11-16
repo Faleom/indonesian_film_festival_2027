@@ -203,3 +203,90 @@
   .ev3d__cue { display: none; }
   .ev3d__title--intro { bottom: 6rem; }
 }
+/* Event information stays first; the preserved scene unfolds to its right. */
+.event-reel__scroll { container-type: inline-size; }
+.event-reel__controls, .event-reel__open { display: none; }
+.event-reel .ev3d { display: none; }
+.event-reel:has(.is-3d) .event-reel__scroll {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  position: relative;
+}
+.event-reel__overview { flex: 0 0 100%; min-width: 0; }
+.event-reel:has(.is-3d) .event-reel__open { display: inline-flex; }
+.event-reel .ev3d.is-3d {
+  display: block;
+  flex: 0 0 400%;
+  min-width: 0;
+  height: auto;
+  position: relative;
+}
+.event-reel .ev3d.is-3d .ev3d__stage {
+  position: sticky;
+  left: 0;
+  top: auto;
+  width: 100cqw;
+  height: min(850px, 85svh);
+  min-height: 30rem;
+}
+.event-reel:has(.is-3d) .event-reel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--c-black);
+}
+.event-reel__controls span { font-family: var(--ff-typewriter); font-size: .8rem; }
+.event-reel .ev3d__cue { opacity: 1; }
+.event-reel .ev3d__cue span { animation: none; }
+/* Open on the live scene, with the same useful details as the fallback hero. */
+.event-reel:has(.is-3d) .event-reel__overview { display: none; }
+.event-reel .ev3d.is-3d .ev3d__stage {
+  height: max(760px, 90svh);
+}
+.event-reel .ev3d__description {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+.event-reel .ev3d__meta { display: flex; }
+.event-reel .ev3d__title--intro { bottom: 14rem; }
+.ev3d__swipe-hint {
+  opacity: clamp(0, calc(1 - var(--p) * 12), 1);
+  position: absolute;
+  left: 50%;
+  bottom: calc(9rem - 44px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 3rem);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--c-offwhite);
+  border: 2px solid var(--c-black);
+  box-shadow: 4px 4px 0 var(--c-black);
+  margin: 0;
+  text-align: center;
+  font-family: var(--ff-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--c-black);
+}
+.ev3d__swipe-icon {
+  flex-shrink: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--c-text-accent);
+}
+@media (max-width: 767px) {
+  .event-reel .ev3d.is-3d .ev3d__stage { height: max(820px, 100svh); }
+  .event-reel .ev3d__title--intro { bottom: 24rem; }
+  .ev3d__swipe-hint { bottom: calc(18.5rem - 44px); gap: .75rem; }
+  .event-reel .ev3d__meta { flex-direction: column; gap: .5rem; width: 100%; }
+  .event-reel .ev3d__meta div { display: grid; grid-template-columns: 4rem 1fr; }
+}

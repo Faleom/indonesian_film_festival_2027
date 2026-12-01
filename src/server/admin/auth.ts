@@ -2,10 +2,13 @@
  * Hidden admin: unlocked by typing ADMIN_KEY on /admin/login. A signed,
  * HttpOnly cookie keeps the session for 12 hours. Without ADMIN_KEY (or a
  * database) the admin pages simply say they're switched off.
+ *
+ * While ADMIN_OPEN (./open.ts) is true, no keyword is needed at all.
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { AstroCookies } from 'astro';
 import { env } from '../env';
+import { ADMIN_OPEN } from './open';
 
 const COOKIE = 'iff_admin';
 const HOURS = 12;
@@ -36,6 +39,7 @@ export function endSession(cookies: AstroCookies) {
 }
 
 export function isAdmin(cookies: AstroCookies): boolean {
+  if (ADMIN_OPEN) return true;
   const key = env.adminKey;
   const raw = cookies.get(COOKIE)?.value;
   if (!key || !raw) return false;

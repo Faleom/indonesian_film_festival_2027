@@ -12,6 +12,7 @@ import '../styles/global.css';
 import Fonts from '../components/layout/Fonts.astro';
 import site from '../content/site.json';
 import { features } from '../server/env';
+import { ADMIN_OPEN } from '../server/admin/open';
 
 interface Props {
   title: string;
@@ -56,13 +57,22 @@ const msg = Astro.url.searchParams.get('msg');
                 {label}
               </a>
             ))}
-            <form method="post" action="/api/admin/logout">
-              <button type="submit">Log out</button>
-            </form>
+            {!ADMIN_OPEN && (
+              <form method="post" action="/api/admin/logout">
+                <button type="submit">Log out</button>
+              </form>
+            )}
           </nav>
         )
       }
     </header>
+    {
+      ADMIN_OPEN && features.admin && (
+        <p class="admin-open" role="note">
+          Admin is open: no keyword needed, so anyone with the link can get in. Lock it (src/server/admin/open.ts + ADMIN_KEY) before ticket sales open.
+        </p>
+      )
+    }
     <main class="admin-main">
       {msg && <p class="shop-banner" role="status">{msg}</p>}
       <slot />
@@ -91,6 +101,7 @@ const msg = Astro.url.searchParams.get('msg');
   .admin-bar__nav a { color: var(--c-black); text-decoration: none; border-bottom: 2px solid transparent; }
   .admin-bar__nav a[aria-current='page'], .admin-bar__nav a:hover { border-color: var(--c-primary); }
   .admin-bar__nav button { font: inherit; text-transform: inherit; background: none; border: 1px solid var(--c-black); padding: 0.15rem 0.5rem; cursor: pointer; }
+  .admin-open { margin: 0; padding: 0.5rem 1.25rem; background: #b3261e; color: #fff; font-family: var(--ff-typewriter); font-size: 0.8rem; letter-spacing: 0.04em; }
   .admin-main { padding: 1.5rem 1.25rem 4rem; max-width: 90rem; margin: 0 auto; }
   .admin h1 { font-family: var(--ff-condensed); font-weight: 600; text-transform: uppercase; font-size: 2rem; margin: 0 0 1.25rem; }
   .admin h2 { font-family: var(--ff-condensed); font-weight: 600; text-transform: uppercase; font-size: 1.35rem; margin: 2rem 0 0.75rem; }

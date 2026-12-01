@@ -4,18 +4,19 @@
  * is missing (never the values), so the committee knows what to fix in Vercel.
  */
 import { env } from '../../server/env';
+import { ADMIN_OPEN } from '../../server/admin/open';
 
 const raw = process.env.ADMIN_KEY?.trim() ?? '';
-const key = env.adminKey ? 'ok' : raw ? 'short' : 'missing';
+const key = ADMIN_OPEN ? 'open' : env.adminKey ? 'ok' : raw ? 'short' : 'missing';
 const db = env.databaseUrl ? 'ok' : 'missing';
 const deployment = process.env.VERCEL_ENV;
 ---
 
 <h1>Admin is switched off</h1>
-<p class="max-w-[60ch]">It needs two settings in Vercel (Project → Settings → Environment Variables), then a redeploy:</p>
+<p class="max-w-[60ch]">It needs {key === 'open' ? 'a database' : 'two settings'} in Vercel (Project → Settings → Environment Variables), then a redeploy:</p>
 <ul class="max-w-[60ch]">
   <li>
-    <code>ADMIN_KEY</code>: {key === 'ok' ? '✅ set' : key === 'short' ? '❌ too short (use 12 or more characters)' : '❌ not set'}
+    <code>ADMIN_KEY</code>: {key === 'open' ? '➖ not needed for now (admin is open, see src/server/admin/open.ts)' : key === 'ok' ? '✅ set' : key === 'short' ? '❌ too short (use 12 or more characters)' : '❌ not set'}
   </li>
   <li>
     Database (<code>DATABASE_URL</code> or <code>POSTGRES_URL</code> from the Supabase integration): {db === 'ok' ? '✅ set' : '❌ not set'}

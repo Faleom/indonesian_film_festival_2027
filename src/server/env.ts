@@ -57,6 +57,8 @@ export const env = {
   },
 };
 
+import { ADMIN_OPEN } from './admin/open';
+
 export const features = {
   get db() {
     return !!env.databaseUrl;
@@ -68,6 +70,6 @@ export const features = {
     return !!env.resendApiKey;
   },
   get admin() {
-    return !!env.adminKey && !!env.databaseUrl;
+    return (ADMIN_OPEN || !!env.adminKey) && !!env.databaseUrl;
   },
 };

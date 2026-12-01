@@ -105,6 +105,9 @@ cart being paid holds its items for 30 minutes).
 
 ## 5. The hidden admin page
 
+> **Right now (Dec 2026) the admin is open: no keyword needed** (`ADMIN_OPEN` in
+> `src/server/admin/open.ts`). Before ticket sales open, set it to `false` and do step 1.
+
 1. In Vercel set `ADMIN_KEY` to a long secret keyword (12+ characters). Share it only with the committee.
 2. Open the site, scroll to the footer and click the **©** (or go to `/admin`). Type the keyword.
 

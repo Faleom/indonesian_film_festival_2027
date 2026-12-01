@@ -115,7 +115,11 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   stills are frames from the SFC trailer (contrast boosted in `halftone.config.json`). The Film
   Exhibition is new, so it uses the archival-looking photo wall from the Main Screening.
   Committee photoshoot and AGM photos deliberately not used (last year's committee).
-  Still placeholders: videos, film posters, merch, og image, remaining fundraiser cards.
+- **Real videos (10 slots)** from the same Drive, compressed for the web (`public/videos`, 58 MB):
+  SFC + Main Screening trailers (720p, under 25 MB each), the home hero background/side/mobile
+  loops (UTS aftermovie, MS teaser) and the five film-strip b-roll loops. Clips were cut only
+  from stretches without burned-in subtitles (checked frame by frame).
+  Still placeholders: film posters, merch, og image, remaining fundraiser cards, film trailers.
 - **Cursor simplified:** the halftone ring that trailed the pointer and the ink trail are
   gone (laggy, a full-screen canvas). The pointer is just the system cursor drawn as an ink
   dot; links and buttons show the normal hand.

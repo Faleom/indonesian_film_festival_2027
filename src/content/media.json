@@ -14,7 +14,7 @@
       "src": "/videos/hero-loop.mp4",
       "poster": "hero-home",
       "ratio": "9:16",
-      "alt": "Looping halftone festival teaser",
+      "alt": "Night street scene from the 20th IFF Main Screening teaser",
       "location": "/ (home) hero, mobile fallback for 3D",
       "recommended": "1080x1920, under 4 MB, muted loop"
     },
@@ -22,7 +22,7 @@
       "type": "video",
       "src": "/videos/hero-bg.mp4",
       "ratio": "16:9",
-      "alt": "Festival footage playing behind the hero camera",
+      "alt": "Footage from Under the Stars at the 20th IFF",
       "location": "/ (home) hero, full-screen backdrop behind the 3D camera (printed as halftone dots)",
       "recommended": "1920x1080 H.264, 10-20 s silent loop, under 8 MB; keep the subject centred (phones crop the sides)"
     },
@@ -30,7 +30,7 @@
       "type": "video",
       "src": "/videos/hero-side.mp4",
       "ratio": "4:5",
-      "alt": "Looping festival clip",
+      "alt": "Live music at Under the Stars, 20th IFF",
       "location": "/ (home) hero, left of the 3D camera (desktop)",
       "recommended": "1080x1350, 6-10 s silent loop, under 4 MB"
     },
@@ -87,7 +87,7 @@
       "src": "/videos/trailer-main.mp4",
       "poster": "hero-main-screening",
       "ratio": "16:9",
-      "alt": "Festival trailer",
+      "alt": "Main Screening trailer from the 20th IFF",
       "location": "/ (home) and /main-screening trailer",
       "recommended": "1920x1080 H.264, under 25 MB"
     },
@@ -96,7 +96,7 @@
       "src": "/videos/trailer-sfc.mp4",
       "poster": "hero-sfc",
       "ratio": "16:9",
-      "alt": "Short Film Competition trailer",
+      "alt": "Trailer for last year's Short Film Competition (20th IFF)",
       "location": "/sfc trailer",
       "recommended": "1920x1080 H.264, under 25 MB"
     },
@@ -234,7 +234,7 @@
       "type": "video",
       "src": "/videos/broll-sfc.mp4",
       "ratio": "16:9",
-      "alt": "B-roll from the Short Film Competition",
+      "alt": "Scenes from the 20th IFF Short Film Competition trailer",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1280x720 H.264, 8-15 s silent loop, under 6 MB"
     },
@@ -242,7 +242,7 @@
       "type": "video",
       "src": "/videos/broll-uts.mp4",
       "ratio": "16:9",
-      "alt": "B-roll from the Under the Stars",
+      "alt": "Crowd and picnic rugs at Under the Stars, 20th IFF",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1280x720 H.264, 8-15 s silent loop, under 6 MB"
     },
@@ -250,7 +250,7 @@
       "type": "video",
       "src": "/videos/broll-edu.mp4",
       "ratio": "16:9",
-      "alt": "B-roll from the Educational Screening",
+      "alt": "Scenes from the 20th IFF Educational Screening video",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1280x720 H.264, 8-15 s silent loop, under 6 MB"
     },
@@ -258,7 +258,7 @@
       "type": "video",
       "src": "/videos/broll-exhibition.mp4",
       "ratio": "16:9",
-      "alt": "B-roll from the Film Exhibition",
+      "alt": "Twenty years of IFF in archival photos",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1280x720 H.264, 8-15 s silent loop, under 6 MB"
     },
@@ -266,7 +266,7 @@
       "type": "video",
       "src": "/videos/broll-main.mp4",
       "ratio": "16:9",
-      "alt": "B-roll from the Main Screening",
+      "alt": "Scene from the 20th IFF Main Screening teaser",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1280x720 H.264, 8-15 s silent loop, under 6 MB"
     },

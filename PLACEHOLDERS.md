@@ -9,22 +9,22 @@ Until the real file exists, `<Media id="key" />` renders a halftone placeholder 
 
 Then run `npm run placeholders` to refresh this list. To use a different filename, change `src` for that key in `media.json`.
 
-_33 of 61 still pending. Generated from media.json; don't edit by hand._
+_23 of 61 still pending. Generated from media.json; don't edit by hand._
 
 | Key | Type | Location | Ratio | Recommended size | File path (as-is) | Status |
 |---|---|---|---|---|---|---|
 | `hero-home` | image | / (home) hero | 16:9 | 2400x1350 | `public/images/hero-home.jpg` | ✅ halftone (raw/hero-home.jpg) |
-| `hero-loop` | video | / (home) hero, mobile fallback for 3D | 9:16 | 1080x1920, under 4 MB, muted loop | `public/videos/hero-loop.mp4` | ⬜ placeholder |
-| `hero-bg-video` | video | / (home) hero, full-screen backdrop behind the 3D camera (printed as halftone dots) | 16:9 | 1920x1080 H.264, 10-20 s silent loop, under 8 MB; keep the subject centred (phones crop the sides) | `public/videos/hero-bg.mp4` | ⬜ placeholder |
-| `hero-side-video` | video | / (home) hero, left of the 3D camera (desktop) | 4:5 | 1080x1350, 6-10 s silent loop, under 4 MB | `public/videos/hero-side.mp4` | ⬜ placeholder |
+| `hero-loop` | video | / (home) hero, mobile fallback for 3D | 9:16 | 1080x1920, under 4 MB, muted loop | `public/videos/hero-loop.mp4` | ✅ delivered |
+| `hero-bg-video` | video | / (home) hero, full-screen backdrop behind the 3D camera (printed as halftone dots) | 16:9 | 1920x1080 H.264, 10-20 s silent loop, under 8 MB; keep the subject centred (phones crop the sides) | `public/videos/hero-bg.mp4` | ✅ delivered |
+| `hero-side-video` | video | / (home) hero, left of the 3D camera (desktop) | 4:5 | 1080x1350, 6-10 s silent loop, under 4 MB | `public/videos/hero-side.mp4` | ✅ delivered |
 | `hero-side-photo` | image | / (home) hero, right of the 3D camera (desktop) | 4:5 | 1600x2000 | `public/images/hero-side.jpg` | ✅ halftone (raw/hero-side-photo.jpg) |
 | `hero-sfc` | image | /sfc hero | 4:5 | 1600x2000 | `public/images/hero-sfc.jpg` | ✅ halftone (raw/hero-sfc.jpg) |
 | `hero-uts` | image | /uts hero | 4:5 | 1600x2000 | `public/images/hero-uts.jpg` | ✅ halftone (raw/hero-uts.jpg) |
 | `hero-edu-screening` | image | /edu-screening hero | 4:5 | 1600x2000 | `public/images/hero-edu-screening.jpg` | ✅ halftone (raw/hero-edu-screening.jpg) |
 | `hero-exhibition` | image | /exhibition hero | 4:5 | 1600x2000 | `public/images/hero-exhibition.jpg` | ✅ halftone (raw/hero-exhibition.jpg) |
 | `hero-main-screening` | image | /main-screening hero | 4:5 | 1600x2000 | `public/images/hero-main-screening.jpg` | ✅ halftone (raw/hero-main-screening.jpg) |
-| `trailer-main` | video | / (home) and /main-screening trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-main.mp4` | ⬜ placeholder |
-| `trailer-sfc` | video | /sfc trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-sfc.mp4` | ⬜ placeholder |
+| `trailer-main` | video | / (home) and /main-screening trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-main.mp4` | ✅ delivered |
+| `trailer-sfc` | video | /sfc trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-sfc.mp4` | ✅ delivered |
 | `faq-hero` | image | /faq hero | 4:5 | 1600x2000 | `public/images/faq-hero.jpg` | ✅ halftone (raw/faq-hero.jpg) |
 | `about-hero` | image | /about hero | 3:2 | 2100x1400 | `public/images/about-hero.jpg` | ✅ halftone (raw/about-hero.jpg) |
 | `sponsors-hero` | image | /sponsors header | 3:2 | 2100x1400 | `public/images/sponsors-hero.jpg` | ✅ halftone (raw/sponsors-hero.jpg) |
@@ -41,11 +41,11 @@ _33 of 61 still pending. Generated from media.json; don't edit by hand._
 | `poster-pasar-malam` | image | Film card + /films/pasar-malam | 2:3 | 1000x1500 | `public/images/posters/pasar-malam.jpg` | ⬜ placeholder |
 | `trailer-pasar-malam` | video | /films/pasar-malam | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-pasar-malam.mp4` | ⬜ placeholder |
 | `poster-kabut-di-dieng` | image | Film card + /films/kabut-di-dieng | 2:3 | 1000x1500 | `public/images/posters/kabut-di-dieng.jpg` | ⬜ placeholder |
-| `broll-sfc` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-sfc.mp4` | ⬜ placeholder |
-| `broll-uts` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-uts.mp4` | ⬜ placeholder |
-| `broll-edu` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-edu.mp4` | ⬜ placeholder |
-| `broll-exhibition` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-exhibition.mp4` | ⬜ placeholder |
-| `broll-main` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-main.mp4` | ⬜ placeholder |
+| `broll-sfc` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-sfc.mp4` | ✅ delivered |
+| `broll-uts` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-uts.mp4` | ✅ delivered |
+| `broll-edu` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-edu.mp4` | ✅ delivered |
+| `broll-exhibition` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-exhibition.mp4` | ✅ delivered |
+| `broll-main` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-main.mp4` | ✅ delivered |
 | `still-sfc-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-1.jpg` | ✅ halftone (raw/still-sfc-1.jpg) |
 | `still-sfc-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-2.jpg` | ✅ halftone (raw/still-sfc-2.jpg) |
 | `still-sfc-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-3.jpg` | ✅ halftone (raw/still-sfc-3.jpg) |

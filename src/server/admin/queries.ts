@@ -39,7 +39,15 @@ export async function dashboard() {
     submissions: Object.fromEntries(subs.map((r) => [r.status, r.n])),
     openMessages: messages[0]?.n ?? 0,
     subscribers: subscribers[0]?.n ?? 0,
-    views: views.map((v) => ({ day: String(v.day), n: Number(v.n) })),
+    // Every day of the window, including days without visits (the chart showed
+    // only days with views, stretched over the month).
+    views: (() => {
+      const byDay = new Map(views.map((v) => [String(v.day), Number(v.n)]));
+      return Array.from({ length: 31 }, (_, i) => {
+        const d = new Date(since.getTime() + i * 86400_000).toISOString().slice(0, 10);
+        return { day: d, n: byDay.get(d) ?? 0 };
+      });
+    })(),
     topPages: topPages.map((v) => ({ path: v.path, n: Number(v.n) })),
     recentOrders,
     emailsFailed: emailsFailed[0]?.n ?? 0,

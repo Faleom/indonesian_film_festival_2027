@@ -97,7 +97,7 @@ const setup: [boolean, string, string][] = [
         </div>
 
         <h2>Page views, last 30 days</h2>
-        {d.views.length === 0 ? (
+        {d.views.every((v) => v.n === 0) ? (
           <p class="muted">No visits recorded yet.</p>
         ) : (
           <Fragment>

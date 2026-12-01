@@ -17,13 +17,13 @@ import { Color, DoubleSide, Matrix3, ShaderMaterial, Vector2, type Camera, type 
 /** Knobs to play with. */
 export const STRIP_SOLID = {
   /** Halftone cells across a picture's width. Higher = finer dots, more readable image. */
-  cells: 100,
+  cells: 170, // Dec 2026: 100 -> 170, pictures were too coarse to make out
   /** 0 = smooth duotone (no dots), 1 = full halftone dots. */
   dots: 1,
   /** Shadow plate (theme dark) strength in pictures. 0 = single colour. */
-  keyStrength: 0.65,
+  keyStrength: 0.45,
   /** Ink speckle, 0..1. Fixed to the surface, so it doesn't flicker. */
-  grain: 0.5,
+  grain: 0.3,
   /** Plate offset at rest / extra when scrolling fast, in uv units (1 = a whole frame). */
   misregister: 0.006,
   misregisterSpeed: 0.06,

@@ -4,7 +4,9 @@
  * halftone pass. It is a sideways carousel, not pinned to the page scroll
  * (Oct 2026: people wanted to skip through it): drag or swipe sideways,
  * trackpad sideways, the arrow buttons, the event tabs or the keyboard move
- * it, and it settles on an event's title card. Vertical scrolling just passes.
+ * it, and it comes to rest on the nearest picture (Dec 2026: it used to snap
+ * back to the event's title card, so single pictures couldn't be looked at).
+ * Vertical scrolling just passes.
  * As an event reaches the centre the stage re-inks in that event's colours
  * (data-theme on the stage, not <body>: re-theming the whole page restyled
  * every element each frame of the colour fade and stuttered on mid-range
@@ -248,10 +250,16 @@ export async function mountFilmStrip(
     target = starts[Math.max(0, Math.min(starts.length - 1, e))];
     wake();
   };
+  /** Rest on a single picture (drag, swipe, trackpad, arrows). */
+  const goToFrame = (f: number) => {
+    target = Math.max(0, Math.min(last, Math.round(f)));
+    wake();
+  };
   const prevBtn = host.querySelector<HTMLButtonElement>('[data-strip-prev]');
   const nextBtn = host.querySelector<HTMLButtonElement>('[data-strip-next]');
-  const onPrev = () => (markInteracted(), goTo(eventAt(target) - 1));
-  const onNext = () => (markInteracted(), goTo(eventAt(target) + 1));
+  // Arrows step one picture; the event tabs jump between events.
+  const onPrev = () => (markInteracted(), goToFrame(Math.round(target) - 1));
+  const onNext = () => (markInteracted(), goToFrame(Math.round(target) + 1));
   prevBtn?.addEventListener('click', onPrev);
   nextBtn?.addEventListener('click', onNext);
   const segButtons = segments.map((seg, i) => {
@@ -262,10 +270,10 @@ export async function mountFilmStrip(
   });
 
   // Drag / swipe. touch-action: pan-y (CSS) keeps vertical swipes scrolling the page.
-  let drag: { id: number; x: number; from: number; startEvent: number; moved: boolean; lastX: number; lastT: number; vx: number } | undefined;
+  let drag: { id: number; x: number; from: number; moved: boolean; lastX: number; lastT: number; vx: number } | undefined;
   const onDown = (e: PointerEvent) => {
     if (e.button !== 0 || (e.target as Element).closest('a, button')) return;
-    drag = { id: e.pointerId, x: e.clientX, from: target, startEvent: eventAt(target), moved: false, lastX: e.clientX, lastT: e.timeStamp, vx: 0 };
+    drag = { id: e.pointerId, x: e.clientX, from: target, moved: false, lastX: e.clientX, lastT: e.timeStamp, vx: 0 };
   };
   const onMove = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -287,35 +295,48 @@ export async function mountFilmStrip(
   };
   const settleDrag = () => {
     if (!drag) return;
-    const { startEvent, moved, vx } = drag;
+    const { moved, vx } = drag;
     drag = undefined;
     host.classList.remove('is-dragging');
     if (!moved) return;
-    // Fling: throw the target forward by the release speed, then rest on an event.
-    const projected = target - (vx * 220) / pxPerFrame;
-    let e = eventAt(projected);
-    if (e === startEvent && projected > starts[startEvent] + 0.5) e = startEvent + 1;
-    goTo(e);
+    // Fling: throw the target on by the release speed (at most two pictures),
+    // then rest on the nearest picture.
+    const fling = Math.max(-2, Math.min(2, (vx * 220) / pxPerFrame));
+    goToFrame(target - fling);
+  };
+  // iPhone: once a drag has gone sideways, the page must not start scrolling
+  // up or down halfway through it (touch-action alone let diagonal swipes do that).
+  const onTouchMove = (e: TouchEvent) => {
+    if (drag?.moved && e.cancelable) e.preventDefault();
   };
   // A drag that moved must not click the link under it.
   const onClick = (e: MouseEvent) => {
     if (host.classList.contains('is-dragging')) e.preventDefault();
   };
   // Trackpads: sideways two-finger swipes move it too (vertical ones scroll the page).
+  // The direction is decided once per gesture: a sideways swipe is never perfectly
+  // flat, and passing its small vertical wobbles on made the page jump up and
+  // down mid-swipe in Safari. stopPropagation keeps Lenis (on window) out of it.
   let wheelTimer = 0;
+  let wheelAxis: 'x' | 'y' | '' = '';
+  let wheelLast = 0;
   const onWheel = (e: WheelEvent) => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+    const now = e.timeStamp;
+    if (now - wheelLast > 350) wheelAxis = '';
+    wheelLast = now;
+    if (!wheelAxis) {
+      if (Math.abs(e.deltaX) < 1 && Math.abs(e.deltaY) < 1) return;
+      wheelAxis = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? 'x' : 'y';
+    }
+    if (wheelAxis === 'y') return;
     e.preventDefault();
+    e.stopPropagation();
     markInteracted();
-    const from = eventAt(target);
     target = Math.max(-0.6, Math.min(last + 0.6, target + e.deltaX / pxPerFrame));
     wake();
     clearTimeout(wheelTimer);
-    wheelTimer = window.setTimeout(() => {
-      let ev = eventAt(target);
-      if (ev === from && target > starts[from] + 0.5) ev = from + 1;
-      goTo(ev);
-    }, 160);
+    // Rest on the nearest picture once the swipe (and its momentum) ends.
+    wheelTimer = window.setTimeout(() => goToFrame(target), 200);
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') onNext();
@@ -329,6 +350,7 @@ export async function mountFilmStrip(
   stage.addEventListener('pointercancel', settleDrag);
   stage.addEventListener('click', onClick, true);
   stage.addEventListener('wheel', onWheel, { passive: false });
+  stage.addEventListener('touchmove', onTouchMove, { passive: false });
   stage.addEventListener('keydown', onKey);
 
   // Until someone touches it: one gentle nudge to show it moves sideways.
@@ -371,8 +393,8 @@ export async function mountFilmStrip(
     // Which event is at the centre, and re-ink towards it.
     const ev = eventAt(offset);
     showEvent(ev, true);
-    if (prevBtn) prevBtn.disabled = ev === 0;
-    if (nextBtn) nextBtn.disabled = ev === data.events.length - 1;
+    if (prevBtn) prevBtn.disabled = target <= 0;
+    if (nextBtn) nextBtn.disabled = target >= last;
     look.ink.lerp(inks[ev].ink, ease(0.08, dt));
     look.key.lerp(inks[ev].key, ease(0.08, dt));
     look.update(speed, t, dpr);
@@ -440,6 +462,7 @@ export async function mountFilmStrip(
       stage.removeEventListener('pointercancel', settleDrag);
       stage.removeEventListener('click', onClick, true);
       stage.removeEventListener('wheel', onWheel);
+      stage.removeEventListener('touchmove', onTouchMove);
       stage.removeEventListener('keydown', onKey);
       videos.forEach((v) => {
         v.pause();

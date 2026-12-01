@@ -44,6 +44,8 @@ const msg = Astro.url.searchParams.get('msg');
     <title>{title} · {site.shortName} {site.editionNumber} admin</title>
   </head>
   <body class="adm">
+    <!-- Own wrapper: browser extensions that inject elements into <body> must not shift the grid. -->
+    <div class="adm-shell">
     <aside class="adm-side">
       <a href="/admin" class="adm-brand">{site.shortName} {site.editionNumber} Admin<small>Committee only</small></a>
       {
@@ -100,6 +102,7 @@ const msg = Astro.url.searchParams.get('msg');
       <main>
         <slot />
       </main>
+    </div>
     </div>
   </body>
 </html>

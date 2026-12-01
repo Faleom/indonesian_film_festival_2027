@@ -120,6 +120,13 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   loops (UTS aftermovie, MS teaser) and the five film-strip b-roll loops. Clips were cut only
   from stretches without burned-in subtitles (checked frame by frame).
   Still placeholders: film posters, merch, og image, remaining fundraiser cards, film trailers.
+- **Film strip:** rests on the nearest picture (it snapped back to the event's title card),
+  arrows step one picture, tabs still jump events. A trackpad swipe's direction is locked per
+  gesture, so its vertical wobble no longer scrolls the page in Safari; on iPhone a sideways
+  drag can't turn into a page scroll. Pictures sharper (`STRIP_SOLID`: cells 100 -> 170,
+  lighter key plate and grain).
+- **Admin layout:** the grid moved from `<body>` to a wrapper; a Safari extension injecting an
+  element into `<body>` took the sidebar's grid cell and broke the page.
 - **Cursor simplified:** the halftone ring that trailed the pointer and the ink trail are
   gone (laggy, a full-screen canvas). The pointer is just the system cursor drawn as an ink
   dot; links and buttons show the normal hand.

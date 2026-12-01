@@ -32,11 +32,19 @@ body.adm {
   background: var(--a-bg);
   color: var(--a-text);
   font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+/* The grid lives on a wrapper, not <body>: browser extensions (password
+   managers, translators) inject elements into <body>, which took the
+   sidebar's grid cell in Safari and pushed everything out of place. */
+.adm-shell {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
   /* The sidebar colour runs the full page height, however long the page. */
   background: linear-gradient(to right, #1d2129 220px, var(--a-bg) 220px);
 }
+.adm-side { grid-column: 1; grid-row: 1; }
+.adm-main { grid-column: 2; grid-row: 1; }
 a { color: var(--a-accent); }
 code { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; background: #eef0f3; padding: 1px 4px; border-radius: 4px; }
 h1 { font-size: 22px; line-height: 1.25; margin: 0 0 4px; font-weight: 650; }
@@ -74,7 +82,8 @@ ul { margin: 0 0 10px; padding-left: 20px; }
 .adm-chip[data-ok='false']::before { background: var(--a-bad); }
 
 @media (max-width: 860px) {
-  body.adm { grid-template-columns: 1fr; background: var(--a-bg); }
+  .adm-shell { grid-template-columns: 1fr; background: var(--a-bg); }
+  .adm-side, .adm-main { grid-column: 1; grid-row: auto; }
   .adm-side { position: static; height: auto; padding: 12px; }
   .adm-brand { padding: 0 4px 10px; }
   .adm-nav { display: flex; overflow-x: auto; gap: 4px; }

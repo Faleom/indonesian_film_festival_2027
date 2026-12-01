@@ -1,9 +1,9 @@
 ---
+/**
+ * Site footer. No page-link list (Dec 2026: it repeated the header menu);
+ * just follow links, contact, newsletter and the acknowledgement.
+ */
 import site from '../../content/site.json';
-import { eventHref, getEvents } from '../../lib/content';
-
-const events = await getEvents();
-const links = site.nav.flatMap((item) => ('events' in item ? events.map((e) => ({ label: e.data.name, href: eventHref(e) })) : [item]));
 import NewsletterForm from '../forms/NewsletterForm.astro';
 import InkRule from '../ui/InkRule.astro';
 ---
@@ -19,20 +19,7 @@ import InkRule from '../ui/InkRule.astro';
       {site.name}
     </p>
 
-    <div data-reveal="fade-up" data-reveal-children data-reveal-stagger="0.1" class="mt-10 grid gap-10 border-t border-ink pt-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.4fr]">
-      <nav aria-label="Footer">
-        <p class="kicker mb-4">Festival</p>
-        <ul class="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2 p-0">
-          {
-            links.map((item) => (
-              <li>
-                <a href={item.href} class="text-ink underline-offset-4 hover:underline">{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
+    <div data-reveal="fade-up" data-reveal-children data-reveal-stagger="0.1" class="mt-10 grid gap-10 border-t border-ink pt-10 md:grid-cols-[1fr_1.4fr]">
       <div>
         <p class="kicker mb-4">Follow</p>
         <ul class="m-0 flex list-none flex-col gap-2 p-0">

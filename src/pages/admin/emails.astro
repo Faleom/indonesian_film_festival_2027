@@ -29,6 +29,7 @@ const when = (d?: Date | null) => d?.toLocaleString('en-AU', { timeZone: 'Austra
           <table class="atable">
             <thead><tr><th>When</th><th>Status</th><th>To</th><th>Type</th><th>Subject</th><th>Problem</th></tr></thead>
             <tbody>
+              {list.length === 0 && <tr><td colspan="6" class="empty">No emails yet.</td></tr>}
               {list.map((m) => (
                 <tr>
                   <td class="muted">{when(m.createdAt)}</td>

@@ -13,8 +13,8 @@ const deployment = process.env.VERCEL_ENV;
 ---
 
 <h1>Admin is switched off</h1>
-<p class="max-w-[60ch]">It needs {key === 'open' ? 'a database' : 'two settings'} in Vercel (Project → Settings → Environment Variables), then a redeploy:</p>
-<ul class="max-w-[60ch]">
+<p class="narrow">It needs {key === 'open' ? 'a database' : 'two settings'} in Vercel (Project → Settings → Environment Variables), then a redeploy:</p>
+<ul class="narrow">
   <li>
     <code>ADMIN_KEY</code>: {key === 'open' ? '➖ not needed for now (admin is open, see src/server/admin/open.ts)' : key === 'ok' ? '✅ set' : key === 'short' ? '❌ too short (use 12 or more characters)' : '❌ not set'}
   </li>

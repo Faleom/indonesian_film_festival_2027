@@ -111,7 +111,8 @@ cart being paid holds its items for 30 minutes).
 1. In Vercel set `ADMIN_KEY` to a long secret keyword (12+ characters). Share it only with the committee.
 2. Open the site, scroll to the footer and click the **©** (or go to `/admin`). Type the keyword.
 
-What's there:
+What's there (a plain dashboard, not the festival look; the coloured dots at the top show
+which services are connected, and the Dashboard explains anything missing):
 
 | Page | For |
 |---|---|

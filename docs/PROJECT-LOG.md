@@ -100,6 +100,15 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   `src/server/admin/open.ts` → `ADMIN_OPEN`. Red banner on every admin page. Set it to
   `false` and set `ADMIN_KEY` before ticket sales open. `/admin` and `/api/` are now in robots.txt.
 
+- **Admin redesigned** as a plain dashboard (`src/styles/admin.css`: system font, sidebar,
+  neutral greys), no festival look. Dashboard has an "Is everything set up?" checklist;
+  Sales on / off shows the switch *and* what visitors see ("Buyable now" needs Stripe too).
+  Tested against a local Postgres: switching Main Screening on/off made its tickets
+  buyable/disabled on `/tickets`; merch and SFC likewise.
+- **Scroll benchmark** for the Safari stutter: `?perf=auto` scrolls the page once per
+  setting (everything on, each suspect off, everything off) and shows a table. Run it in
+  Safari and Chrome/Opera on the same Mac and compare.
+
 ---
 
 ## 2. How the main pieces work (short version)

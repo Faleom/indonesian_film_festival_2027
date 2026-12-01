@@ -20,13 +20,13 @@ if (state === 'login') return Astro.redirect('/admin/login');
         <div class="checkin">
           <div class="checkin__scan">
             <video id="cam" playsinline muted hidden></video>
-            <button id="scan" type="button" class="btn btn--primary cursor-pointer">Scan with camera</button>
+            <button id="scan" type="button" class="btn btn--primary">Scan with camera</button>
             <p class="muted" id="scan-note">Uses the phone camera. If it doesn't start, type the code instead.</p>
           </div>
-          <form id="manual" class="admin-row">
+          <form id="manual" class="toolbar">
             <label class="sr-only" for="code">Ticket code</label>
-            <input id="code" class="field__input" style="max-width: 16rem; font-family: var(--ff-typewriter); text-transform: uppercase" placeholder="IFF21-XXXX-XXXX" autocomplete="off" autocapitalize="characters" />
-            <button class="btn btn--primary cursor-pointer">Check in</button>
+            <input id="code" class="field__input" style="max-width: 16rem; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase" placeholder="IFF21-XXXX-XXXX" autocomplete="off" autocapitalize="characters" />
+            <button class="btn btn--primary">Check in</button>
           </form>
           <div id="result" class="checkin__result" role="status" aria-live="assertive" hidden></div>
         </div>
@@ -38,9 +38,9 @@ if (state === 'login') return Astro.redirect('/admin/login');
 <style>
   .checkin { display: grid; gap: 1.25rem; max-width: 36rem; }
   .checkin__scan { display: grid; gap: 0.6rem; }
-  #cam { width: 100%; max-height: 50vh; border: 2px solid var(--c-black); background: #000; object-fit: cover; }
-  .checkin__result { padding: 1.25rem; border: 3px solid; font-size: 1.1rem; }
-  .checkin__result strong { display: block; font-family: var(--ff-display); font-size: 2.4rem; font-weight: 400; line-height: 1; margin-bottom: 0.4rem; }
+  #cam { width: 100%; max-height: 50vh; border-radius: 8px; background: #000; object-fit: cover; }
+  .checkin__result { padding: 1.25rem; border: 2px solid; border-radius: 8px; font-size: 1.1rem; }
+  .checkin__result strong { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.4rem; }
   .checkin__result[data-r='ok'] { border-color: #1b6e3c; background: #d9f0e0; }
   .checkin__result[data-r='already'] { border-color: #8a5a00; background: #fbecc8; }
   .checkin__result[data-r='void'], .checkin__result[data-r='unpaid'], .checkin__result[data-r='unknown'], .checkin__result[data-r='error'] { border-color: #b3261e; background: #f3d6d3; }

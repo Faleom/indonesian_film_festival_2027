@@ -22,11 +22,11 @@ const list = loaded.data;
     ) : (
       <Fragment>
         <h1>Newsletter subscribers</h1>
-        <p class="admin-row"><a class="btn btn--ghost" href="/api/admin/export/subscribers.csv">Download CSV</a> <span class="muted">{list.filter((s) => !s.unsubscribedAt).length} subscribed. Import the CSV into your mailing tool to send a newsletter.</span></p>
+        <p class="toolbar"><a class="btn btn--ghost" href="/api/admin/export/subscribers.csv">Download CSV</a> <span class="muted">{list.filter((s) => !s.unsubscribedAt).length} subscribed. Import the CSV into your mailing tool to send a newsletter.</span></p>
         <div class="atable-wrap">
           <table class="atable">
             <thead><tr><th>Email</th><th>From</th><th>Since</th></tr></thead>
-            <tbody>{list.map((s) => <tr><td>{s.email}</td><td class="muted">{s.source}</td><td class="muted">{s.createdAt.toLocaleDateString('en-AU')}</td></tr>)}</tbody>
+            <tbody>{list.length === 0 && <tr><td colspan="3" class="empty">No subscribers yet.</td></tr>}{list.map((s) => <tr><td>{s.email}</td><td class="muted">{s.source}</td><td class="muted">{s.createdAt.toLocaleDateString('en-AU')}</td></tr>)}</tbody>
           </table>
         </div>
       </Fragment>

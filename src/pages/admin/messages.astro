@@ -23,11 +23,12 @@ const when = (d?: Date | null) => d?.toLocaleString('en-AU', { timeZone: 'Austra
     ) : (
       <Fragment>
         <h1>Contact messages</h1>
-        <p class="admin-row"><a class="btn btn--ghost" href="/api/admin/export/messages.csv">Download CSV</a></p>
+        <p class="toolbar"><a class="btn btn--ghost" href="/api/admin/export/messages.csv">Download CSV</a></p>
         <div class="atable-wrap">
           <table class="atable">
             <thead><tr><th>Received</th><th>From</th><th>Subject</th><th>Message</th><th></th></tr></thead>
             <tbody>
+              {list.length === 0 && <tr><td colspan="5" class="empty">No messages yet.</td></tr>}
               {list.map((m) => (
                 <tr style={m.handled ? 'opacity: 0.55' : undefined}>
                   <td class="muted">{when(m.createdAt)}</td>
@@ -39,7 +40,7 @@ const when = (d?: Date | null) => d?.toLocaleString('en-AU', { timeZone: 'Austra
                       <input type="hidden" name="do" value="message" />
                       <input type="hidden" name="id" value={m.id} />
                       <input type="hidden" name="handled" value={m.handled ? 'false' : 'true'} />
-                      <button class="btn btn--ghost cursor-pointer">{m.handled ? 'Reopen' : 'Done'}</button>
+                      <button class="btn btn--ghost">{m.handled ? 'Reopen' : 'Done'}</button>
                     </form>
                   </td>
                 </tr>

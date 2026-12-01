@@ -18,6 +18,14 @@ const loaded = state === 'ok' ? await adminLoad(() => Promise.all([dashboard(), 
 const [d, stock, status] = loaded.data ?? [];
 const maxViews = d ? Math.max(1, ...d.views.map((v) => v.n)) : 1;
 const ticketsSold = d ? Object.values(d.ticketsByEvent).reduce((a, b) => a + b, 0) : 0;
+// Plain-language checklist of what the backend needs (Vercel environment variables).
+const setup: [boolean, string, string][] = [
+  [features.db, 'Database (Supabase)', 'Orders, tickets, switches and messages are stored here. If it says Missing or the admin errors: Supabase project paused? Restore it.'],
+  [!!env.stripeSecretKey, 'Payments (Stripe)', 'STRIPE_SECRET_KEY. Without it nothing can be bought: tickets, merch and the SFC fee all show "not on sale".'],
+  [!!env.stripeWebhookSecret, 'Payment confirmation (Stripe webhook)', 'STRIPE_WEBHOOK_SECRET. Stripe tells the site an order was paid; without it orders stay "pending" and no tickets are issued.'],
+  [features.email, 'Emails (Resend)', 'RESEND_API_KEY. Sends tickets (QR code) and confirmations. Without it orders still work, but nobody gets an email.'],
+  [env.adminNotifyEmails.length > 0, 'Committee alerts', `ADMIN_NOTIFY_EMAILS (${env.adminNotifyEmails.length} address${env.adminNotifyEmails.length === 1 ? '' : 'es'}). Who is emailed about each new order, entry and message.`],
+];
 ---
 
 <AdminLayout title="Dashboard">
@@ -38,8 +46,19 @@ const ticketsSold = d ? Object.values(d.ticketsByEvent).reduce((a, b) => a + b, 
           <div class="kpi"><span>Emails failed</span><strong>{d.emailsFailed}</strong><small>{features.email ? 'Resend connected' : 'Email not set up'}</small></div>
         </div>
 
-        {!features.payments && <p class="shop-banner mt-6">Stripe isn't connected yet (STRIPE_SECRET_KEY), so nothing can be bought.</p>}
-        {env.adminNotifyEmails.length === 0 && <p class="shop-banner mt-3">No committee addresses in ADMIN_NOTIFY_EMAILS: nobody is told about new orders.</p>}
+        <h2>Is everything set up?</h2>
+        <div class="atable-wrap">
+          <table class="atable">
+            <tbody>
+              {setup.map(([ok, what, detail]) => (
+                <tr>
+                  <td style="width: 7rem">{ok ? <span class="pill pill--ok">Working</span> : <span class="pill pill--bad">Missing</span>}</td>
+                  <td><strong>{what}</strong><br /><span class="muted">{detail}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h2>Tickets by event</h2>
         <div class="atable-wrap">
@@ -86,7 +105,7 @@ const ticketsSold = d ? Object.values(d.ticketsByEvent).reduce((a, b) => a + b, 
               {d.views.map((v) => <div style={`height: ${(v.n / maxViews) * 100}%`} title={`${v.day}: ${v.n}`} />)}
             </div>
             <p class="muted">{d.views[0].day} to {d.views.at(-1)!.day} · {d.views.reduce((a, v) => a + v.n, 0)} views</p>
-            <div class="atable-wrap mt-3">
+            <div class="atable-wrap mt">
               <table class="atable">
                 <thead><tr><th>Top pages</th><th class="num">Views</th></tr></thead>
                 <tbody>{d.topPages.map((p) => <tr><td>{p.path}</td><td class="num">{p.n}</td></tr>)}</tbody>
@@ -100,13 +119,14 @@ const ticketsSold = d ? Object.values(d.ticketsByEvent).reduce((a, b) => a + b, 
           <table class="atable">
             <thead><tr><th>Ref</th><th>Buyer</th><th>Email</th><th class="num">Total</th><th>Paid</th></tr></thead>
             <tbody>
+              {d.recentOrders.length === 0 && <tr><td colspan="5" class="empty">No paid orders yet.</td></tr>}
               {d.recentOrders.map((o) => (
                 <tr><td>{o.reference}</td><td>{o.name}</td><td>{o.email}</td><td class="num">{formatMoney(o.totalCents)}</td><td>{o.paidAt?.toLocaleString('en-AU', { timeZone: 'Australia/Melbourne' })}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p class="mt-3"><a href="/admin/orders">All orders →</a></p>
+        <p class="mt"><a href="/admin/orders">All orders →</a></p>
       </Fragment>
     )
   }

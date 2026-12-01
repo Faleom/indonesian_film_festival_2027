@@ -54,6 +54,7 @@ export function start({ navigated = false } = {}) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.12 });
     lenis.on('scroll', ScrollTrigger.update);
   }
+  (window as Window & { __iffLenis?: Lenis }).__iffLenis = lenis; // ?perf=auto (scripts/perf.ts)
   // First in the ticker (prioritize): the 3D scenes tick later in the same
   // frame (post.ts frameLoop) and must see this frame's scroll position.
   gsap.ticker.add(raf, false, true);

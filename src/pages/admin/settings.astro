@@ -1,11 +1,19 @@
 ---
-/** Live switches: ticket sales per event, merch shop, SFC submissions. No rebuild needed. */
+/**
+ * Live switches: ticket sales per event, merch shop, SFC submissions.
+ * Stored in the database (event_settings / site_settings), read by the shop on
+ * every request, so changes are live in seconds with no rebuild. "Default"
+ * removes the override and goes back to src/content/shop.json.
+ * Buying anything also needs Stripe (STRIPE_SECRET_KEY): without it the site
+ * shows everything as not on sale, whatever the switch says.
+ */
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import Off from '../../components/admin/Off.astro';
 import DbError from '../../components/admin/DbError.astro';
 import { adminLoad } from '../../server/admin/load';
 import { adminState } from '../../server/admin/guard';
 import { getStatus } from '../../server/settings';
+import { features } from '../../server/env';
 import { merchOnSaleDefault, sfcConfig, sfcWindow, ticketEvents } from '../../server/catalog';
 
 export const prerender = false;
@@ -14,9 +22,13 @@ const state = adminState(Astro.cookies);
 if (state === 'login') return Astro.redirect('/admin/login');
 const loaded = state === 'ok' ? await adminLoad(getStatus) : {};
 const status = loaded.data;
+const payments = features.payments;
+/** What a visitor sees right now: [badge class, text]. */
+const live = (on: boolean): [string, string] =>
+  on && payments ? ['pill pill--ok', 'Buyable now'] : on ? ['pill pill--warn', 'On, but Stripe missing'] : ['pill pill--muted', 'Not on sale'];
 ---
 
-<AdminLayout title="Sales on/off">
+<AdminLayout title="Sales on / off">
   {
     loaded.error ? <DbError error={loaded.error} /> :
     !status ? (
@@ -24,53 +36,84 @@ const status = loaded.data;
     ) : (
       <Fragment>
         <h1>Sales on / off</h1>
-        <p class="muted max-w-[70ch]">Changes are live within a few seconds, no rebuild needed. "Default" goes back to what src/content/shop.json says.</p>
+        <p class="muted narrow">Click a switch and the website changes within seconds, no rebuild. "Default" follows <code>src/content/shop.json</code>.</p>
+        {!payments && (
+          <p class="notice notice--warn narrow">
+            <strong>Stripe isn't connected</strong> (<code>STRIPE_SECRET_KEY</code> in Vercel), so nothing can be bought yet: the website shows every item as not on sale, whatever the switches below say. You can still set them now.
+          </p>
+        )}
 
         <h2>Tickets</h2>
         <div class="atable-wrap">
-          <table class="atable">
-            <thead><tr><th>Event</th><th>Now</th><th>Default</th><th>Switch</th></tr></thead>
+          <table class="atable atable--stack">
+            <thead><tr><th>Event</th><th>Switch</th><th>On the website</th><th>Default</th></tr></thead>
             <tbody>
-              {ticketEvents.map((e) => (
-                <tr>
-                  <td>{e.eventName}<br /><span class="muted">{e.dateLabel}</span></td>
-                  <td>{status.tickets[e.eventId] ? <span class="pill pill--ok">On sale</span> : <span class="pill pill--muted">Off sale</span>}</td>
-                  <td class="muted">{e.onSaleDefault ? 'on' : 'off'}</td>
-                  <td>
-                    <form method="post" action="/api/admin/settings" class="admin-row">
-                      <input type="hidden" name="what" value="tickets" />
-                      <input type="hidden" name="event" value={e.eventId} />
-                      <button class="btn btn--primary cursor-pointer" name="value" value="on">Open sales</button>
-                      <button class="btn btn--ghost cursor-pointer" name="value" value="off">Close sales</button>
-                      <button class="btn btn--ghost cursor-pointer" name="value" value="default">Default</button>
-                    </form>
-                  </td>
-                </tr>
-              ))}
+              {ticketEvents.map((e) => {
+                const on = status.tickets[e.eventId];
+                return (
+                  <tr>
+                    <td><strong>{e.eventName}</strong><br /><span class="muted">{e.dateLabel}</span></td>
+                    <td>
+                      <form method="post" action="/api/admin/settings" class="seg" aria-label={`Tickets for ${e.eventName}`}>
+                        <input type="hidden" name="what" value="tickets" />
+                        <input type="hidden" name="event" value={e.eventId} />
+                        <button name="value" value="on" aria-pressed={String(on)}>On</button>
+                        <button name="value" value="off" aria-pressed={String(!on)}>Off</button>
+                        <button name="value" value="default" title={`Back to shop.json (${e.onSaleDefault ? 'on' : 'off'})`}>Default</button>
+                      </form>
+                    </td>
+                    <td><span class={live(on)[0]}>{live(on)[1]}</span></td>
+                    <td class="muted" data-label="Default">{e.onSaleDefault ? 'on' : 'off'}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
 
         <h2>Merch shop</h2>
-        <form method="post" action="/api/admin/settings" class="admin-row">
-          <input type="hidden" name="what" value="merch" />
-          <span>{status.merch ? <span class="pill pill--ok">Open</span> : <span class="pill pill--muted">Closed</span>} <span class="muted">(default: {merchOnSaleDefault ? 'open' : 'closed'})</span></span>
-          <button class="btn btn--primary cursor-pointer" name="value" value="on">Open</button>
-          <button class="btn btn--ghost cursor-pointer" name="value" value="off">Close</button>
-          <button class="btn btn--ghost cursor-pointer" name="value" value="default">Default</button>
-        </form>
+        <div class="atable-wrap">
+          <table class="atable atable--stack">
+            <thead><tr><th>Shop</th><th>Switch</th><th>On the website</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Merch</strong><br /><span class="muted">/merch</span></td>
+                <td>
+                  <form method="post" action="/api/admin/settings" class="seg" aria-label="Merch shop">
+                    <input type="hidden" name="what" value="merch" />
+                    <button name="value" value="on" aria-pressed={String(status.merch)}>Open</button>
+                    <button name="value" value="off" aria-pressed={String(!status.merch)}>Closed</button>
+                    <button name="value" value="default">Default</button>
+                  </form>
+                </td>
+                <td><span class={live(status.merch)[0]}>{live(status.merch)[1]}</span></td>
+                <td class="muted" data-label="Default">{merchOnSaleDefault ? 'open' : 'closed'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <h2>SFC submissions</h2>
-        <form method="post" action="/api/admin/settings" class="admin-row">
-          <input type="hidden" name="what" value="sfc" />
-          <span>
-            <span class:list={['pill', status.sfc.state === 'open' ? 'pill--ok' : 'pill--muted']}>{status.sfc.state}</span>
-            <span class="muted">mode: {status.sfc.mode} · by dates ({sfcConfig.opens} to {sfcConfig.closes}): {sfcWindow()}</span>
-          </span>
-          <button class="btn btn--primary cursor-pointer" name="value" value="open">Force open</button>
-          <button class="btn btn--ghost cursor-pointer" name="value" value="closed">Force closed</button>
-          <button class="btn btn--ghost cursor-pointer" name="value" value="auto">By dates</button>
-        </form>
+        <h2>Short Film Competition submissions</h2>
+        <div class="atable-wrap">
+          <table class="atable atable--stack">
+            <thead><tr><th>Form</th><th>Switch</th><th>On the website</th><th>By dates</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>SFC entry form</strong><br /><span class="muted">/sfc, entry fee via Stripe</span></td>
+                <td>
+                  <form method="post" action="/api/admin/settings" class="seg" aria-label="SFC submissions">
+                    <input type="hidden" name="what" value="sfc" />
+                    <button name="value" value="auto" aria-pressed={String(status.sfc.mode === 'auto')}>By dates</button>
+                    <button name="value" value="open" aria-pressed={String(status.sfc.mode === 'open')}>Force open</button>
+                    <button name="value" value="closed" aria-pressed={String(status.sfc.mode === 'closed')}>Force closed</button>
+                  </form>
+                </td>
+                <td>{status.sfc.state === 'open' ? <span class={live(true)[0]}>{live(true)[1]}</span> : <span class="pill pill--muted">{status.sfc.state === 'soon' ? 'Not open yet' : 'Closed'}</span>}</td>
+                <td class="muted" data-label="By dates">{sfcConfig.opens} to {sfcConfig.closes} (now: {sfcWindow()})</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </Fragment>
     )
   }

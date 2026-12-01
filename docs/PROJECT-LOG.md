@@ -110,6 +110,12 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   the reel" hint that fades as it moves, a progress line on the bar. Removed the duplicate
   "See animation" / "Swipe right" cues and the controls row; the stage fits the screen under
   the header so the tickets button is always visible. Copy in `pages.json` → `event.reel`.
+- **Real photos (28 slots)** from the 20th IFF documentation Drive (Main Screening, Under the
+  Stars, Edu Screening, Riri Riza talk, PO Nasi Uduk). SFC has no photo folder, so its hero and
+  stills are frames from the SFC trailer (contrast boosted in `halftone.config.json`). The Film
+  Exhibition is new, so it uses the archival-looking photo wall from the Main Screening.
+  Committee photoshoot and AGM photos deliberately not used (last year's committee).
+  Still placeholders: videos, film posters, merch, og image, remaining fundraiser cards.
 - **Cursor simplified:** the halftone ring that trailed the pointer and the ink trail are
   gone (laggy, a full-screen canvas). The pointer is just the system cursor drawn as an ink
   dot; links and buttons show the normal hand.

@@ -8,8 +8,24 @@
   "contrast": 1.15,
   "gamma": 1.0,
   "fade": 0.28,
-  "smallWidths": [800],
+  "smallWidths": [
+    800
+  ],
   "overrides": {
-    "hero-home": { "dotSize": 10 }
+    "hero-home": {
+      "dotSize": 10
+    },
+    "hero-sfc": {
+      "contrast": 1.5
+    },
+    "still-sfc-1": {
+      "contrast": 1.5
+    },
+    "still-sfc-2": {
+      "contrast": 1.5
+    },
+    "still-sfc-3": {
+      "contrast": 1.5
+    }
   }
 }

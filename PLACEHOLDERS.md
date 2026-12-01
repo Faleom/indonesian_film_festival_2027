@@ -9,25 +9,25 @@ Until the real file exists, `<Media id="key" />` renders a halftone placeholder 
 
 Then run `npm run placeholders` to refresh this list. To use a different filename, change `src` for that key in `media.json`.
 
-_61 of 61 still pending. Generated from media.json; don't edit by hand._
+_33 of 61 still pending. Generated from media.json; don't edit by hand._
 
 | Key | Type | Location | Ratio | Recommended size | File path (as-is) | Status |
 |---|---|---|---|---|---|---|
-| `hero-home` | image | / (home) hero | 16:9 | 2400x1350 | `public/images/hero-home.jpg` | ⬜ placeholder |
+| `hero-home` | image | / (home) hero | 16:9 | 2400x1350 | `public/images/hero-home.jpg` | ✅ halftone (raw/hero-home.jpg) |
 | `hero-loop` | video | / (home) hero, mobile fallback for 3D | 9:16 | 1080x1920, under 4 MB, muted loop | `public/videos/hero-loop.mp4` | ⬜ placeholder |
 | `hero-bg-video` | video | / (home) hero, full-screen backdrop behind the 3D camera (printed as halftone dots) | 16:9 | 1920x1080 H.264, 10-20 s silent loop, under 8 MB; keep the subject centred (phones crop the sides) | `public/videos/hero-bg.mp4` | ⬜ placeholder |
 | `hero-side-video` | video | / (home) hero, left of the 3D camera (desktop) | 4:5 | 1080x1350, 6-10 s silent loop, under 4 MB | `public/videos/hero-side.mp4` | ⬜ placeholder |
-| `hero-side-photo` | image | / (home) hero, right of the 3D camera (desktop) | 4:5 | 1600x2000 | `public/images/hero-side.jpg` | ⬜ placeholder |
-| `hero-sfc` | image | /sfc hero | 4:5 | 1600x2000 | `public/images/hero-sfc.jpg` | ⬜ placeholder |
-| `hero-uts` | image | /uts hero | 4:5 | 1600x2000 | `public/images/hero-uts.jpg` | ⬜ placeholder |
-| `hero-edu-screening` | image | /edu-screening hero | 4:5 | 1600x2000 | `public/images/hero-edu-screening.jpg` | ⬜ placeholder |
-| `hero-exhibition` | image | /exhibition hero | 4:5 | 1600x2000 | `public/images/hero-exhibition.jpg` | ⬜ placeholder |
-| `hero-main-screening` | image | /main-screening hero | 4:5 | 1600x2000 | `public/images/hero-main-screening.jpg` | ⬜ placeholder |
+| `hero-side-photo` | image | / (home) hero, right of the 3D camera (desktop) | 4:5 | 1600x2000 | `public/images/hero-side.jpg` | ✅ halftone (raw/hero-side-photo.jpg) |
+| `hero-sfc` | image | /sfc hero | 4:5 | 1600x2000 | `public/images/hero-sfc.jpg` | ✅ halftone (raw/hero-sfc.jpg) |
+| `hero-uts` | image | /uts hero | 4:5 | 1600x2000 | `public/images/hero-uts.jpg` | ✅ halftone (raw/hero-uts.jpg) |
+| `hero-edu-screening` | image | /edu-screening hero | 4:5 | 1600x2000 | `public/images/hero-edu-screening.jpg` | ✅ halftone (raw/hero-edu-screening.jpg) |
+| `hero-exhibition` | image | /exhibition hero | 4:5 | 1600x2000 | `public/images/hero-exhibition.jpg` | ✅ halftone (raw/hero-exhibition.jpg) |
+| `hero-main-screening` | image | /main-screening hero | 4:5 | 1600x2000 | `public/images/hero-main-screening.jpg` | ✅ halftone (raw/hero-main-screening.jpg) |
 | `trailer-main` | video | / (home) and /main-screening trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-main.mp4` | ⬜ placeholder |
 | `trailer-sfc` | video | /sfc trailer | 16:9 | 1920x1080 H.264, under 25 MB | `public/videos/trailer-sfc.mp4` | ⬜ placeholder |
-| `faq-hero` | image | /faq hero | 4:5 | 1600x2000 | `public/images/faq-hero.jpg` | ⬜ placeholder |
-| `about-hero` | image | /about hero | 3:2 | 2100x1400 | `public/images/about-hero.jpg` | ⬜ placeholder |
-| `sponsors-hero` | image | /sponsors header | 3:2 | 2100x1400 | `public/images/sponsors-hero.jpg` | ⬜ placeholder |
+| `faq-hero` | image | /faq hero | 4:5 | 1600x2000 | `public/images/faq-hero.jpg` | ✅ halftone (raw/faq-hero.jpg) |
+| `about-hero` | image | /about hero | 3:2 | 2100x1400 | `public/images/about-hero.jpg` | ✅ halftone (raw/about-hero.jpg) |
+| `sponsors-hero` | image | /sponsors header | 3:2 | 2100x1400 | `public/images/sponsors-hero.jpg` | ✅ halftone (raw/sponsors-hero.jpg) |
 | `og-default` | image | Social share image (meta og:image) | 1200:630 | 1200x630 | `public/images/og-default.jpg` | ⬜ placeholder |
 | `poster-garam-dan-gula` | image | Film card + /films/garam-dan-gula | 2:3 | 1000x1500 | `public/images/posters/garam-dan-gula.jpg` | ⬜ placeholder |
 | `poster-ombak-terakhir` | image | Film card + /films/ombak-terakhir | 2:3 | 1000x1500 | `public/images/posters/ombak-terakhir.jpg` | ⬜ placeholder |
@@ -46,33 +46,33 @@ _61 of 61 still pending. Generated from media.json; don't edit by hand._
 | `broll-edu` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-edu.mp4` | ⬜ placeholder |
 | `broll-exhibition` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-exhibition.mp4` | ⬜ placeholder |
 | `broll-main` | video | Home: 3D film strip (journey) | 16:9 | 1280x720 H.264, 8-15 s silent loop, under 6 MB | `public/videos/broll-main.mp4` | ⬜ placeholder |
-| `still-sfc-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-1.jpg` | ⬜ placeholder |
-| `still-sfc-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-2.jpg` | ⬜ placeholder |
-| `still-sfc-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-3.jpg` | ⬜ placeholder |
-| `still-uts-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-1.jpg` | ⬜ placeholder |
-| `still-uts-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-2.jpg` | ⬜ placeholder |
-| `still-uts-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-3.jpg` | ⬜ placeholder |
-| `still-edu-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-1.jpg` | ⬜ placeholder |
-| `still-edu-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-2.jpg` | ⬜ placeholder |
-| `still-edu-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-3.jpg` | ⬜ placeholder |
-| `still-exhibition-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-1.jpg` | ⬜ placeholder |
-| `still-exhibition-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-2.jpg` | ⬜ placeholder |
-| `still-exhibition-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-3.jpg` | ⬜ placeholder |
-| `still-main-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-1.jpg` | ⬜ placeholder |
-| `still-main-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-2.jpg` | ⬜ placeholder |
-| `still-main-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-3.jpg` | ⬜ placeholder |
-| `support-food-po-1` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/food-po-1.jpg` | ⬜ placeholder |
+| `still-sfc-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-1.jpg` | ✅ halftone (raw/still-sfc-1.jpg) |
+| `still-sfc-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-2.jpg` | ✅ halftone (raw/still-sfc-2.jpg) |
+| `still-sfc-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/sfc-3.jpg` | ✅ halftone (raw/still-sfc-3.jpg) |
+| `still-uts-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-1.jpg` | ✅ halftone (raw/still-uts-1.jpg) |
+| `still-uts-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-2.jpg` | ✅ halftone (raw/still-uts-2.jpg) |
+| `still-uts-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/uts-3.jpg` | ✅ halftone (raw/still-uts-3.jpg) |
+| `still-edu-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-1.jpg` | ✅ halftone (raw/still-edu-1.jpg) |
+| `still-edu-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-2.jpg` | ✅ halftone (raw/still-edu-2.jpg) |
+| `still-edu-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/edu-3.jpg` | ✅ halftone (raw/still-edu-3.jpg) |
+| `still-exhibition-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-1.jpg` | ✅ halftone (raw/still-exhibition-1.jpg) |
+| `still-exhibition-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-2.jpg` | ✅ halftone (raw/still-exhibition-2.jpg) |
+| `still-exhibition-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/exhibition-3.jpg` | ✅ halftone (raw/still-exhibition-3.jpg) |
+| `still-main-1` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-1.jpg` | ✅ halftone (raw/still-main-1.jpg) |
+| `still-main-2` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-2.jpg` | ✅ halftone (raw/still-main-2.jpg) |
+| `still-main-3` | image | Home: 3D film strip (journey) | 4:3 | 1600x1200 (landscape photo) | `public/images/stills/main-3.jpg` | ✅ halftone (raw/still-main-3.jpg) |
+| `support-food-po-1` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/food-po-1.jpg` | ✅ halftone (raw/support-food-po-1.jpg) |
 | `support-exam-pack` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/exam-pack.jpg` | ⬜ placeholder |
 | `support-raffle` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/raffle.jpg` | ⬜ placeholder |
 | `support-valentines-hampers` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/valentines-hampers.jpg` | ⬜ placeholder |
-| `support-uts-booth` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/uts-booth.jpg` | ⬜ placeholder |
+| `support-uts-booth` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/uts-booth.jpg` | ✅ halftone (raw/support-uts-booth.jpg) |
 | `support-food-po-2` | image | "Support us" card (home + /sponsors) | 4:3 | 1200x900 | `public/images/support/food-po-2.jpg` | ⬜ placeholder |
 | `merch-tee` | image | /merch product photo | 4:5 | 1600x2000, product on a plain background | `public/images/merch-tee.jpg` | ⬜ placeholder |
 | `merch-tote` | image | /merch product photo | 4:5 | 1600x2000, product on a plain background | `public/images/merch-tote.jpg` | ⬜ placeholder |
 | `merch-posters` | image | /merch product photo | 4:5 | 1600x2000, product on a plain background | `public/images/merch-posters.jpg` | ⬜ placeholder |
 | `merch-pin` | image | /merch product photo | 4:5 | 1600x2000, product on a plain background | `public/images/merch-pin.jpg` | ⬜ placeholder |
 | `merch-zine` | image | /merch product photo | 4:5 | 1600x2000, product on a plain background | `public/images/merch-zine.jpg` | ⬜ placeholder |
-| `tickets-hero` | image | /tickets hero | 4:5 | 1600x2000 | `public/images/tickets-hero.jpg` | ⬜ placeholder |
+| `tickets-hero` | image | /tickets hero | 4:5 | 1600x2000 | `public/images/tickets-hero.jpg` | ✅ halftone (raw/tickets-hero.jpg) |
 | `merch-hero` | image | /merch hero | 4:5 | 1600x2000 | `public/images/merch-hero.jpg` | ⬜ placeholder |
 
 ## Other placeholders

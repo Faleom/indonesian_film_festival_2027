@@ -5,7 +5,7 @@
       "type": "image",
       "src": "/images/hero-home.jpg",
       "ratio": "16:9",
-      "alt": "Festival hero image",
+      "alt": "Audience on picnic rugs at Under the Stars, the 20th IFF open-air screening",
       "location": "/ (home) hero",
       "recommended": "2400x1350"
     },
@@ -38,7 +38,7 @@
       "type": "image",
       "src": "/images/hero-side.jpg",
       "ratio": "4:5",
-      "alt": "Festival photo",
+      "alt": "Guests posing with speech-bubble props at the 20th IFF Main Screening photo wall",
       "location": "/ (home) hero, right of the 3D camera (desktop)",
       "recommended": "1600x2000"
     },
@@ -46,7 +46,7 @@
       "type": "image",
       "src": "/images/hero-sfc.jpg",
       "ratio": "4:5",
-      "alt": "Short Film Competition hero image",
+      "alt": "Scene from the 20th IFF Short Film Competition trailer: a young man by a poster on an orange wall",
       "location": "/sfc hero",
       "recommended": "1600x2000"
     },
@@ -54,7 +54,7 @@
       "type": "image",
       "src": "/images/hero-uts.jpg",
       "ratio": "4:5",
-      "alt": "Open-air screening under the stars",
+      "alt": "Inflatable outdoor cinema screen set up for Under the Stars at the 20th IFF",
       "location": "/uts hero",
       "recommended": "1600x2000"
     },
@@ -62,7 +62,7 @@
       "type": "image",
       "src": "/images/hero-edu-screening.jpg",
       "ratio": "4:5",
-      "alt": "Students at the Educational Screening",
+      "alt": "Traditional Indonesian dance performance at the 20th IFF Educational Screening",
       "location": "/edu-screening hero",
       "recommended": "1600x2000"
     },
@@ -70,7 +70,7 @@
       "type": "image",
       "src": "/images/hero-exhibition.jpg",
       "ratio": "4:5",
-      "alt": "Props and film memorabilia on display at the Film Exhibition",
+      "alt": "Wall of framed archival photos and clippings at the 20th IFF Main Screening",
       "location": "/exhibition hero",
       "recommended": "1600x2000"
     },
@@ -78,7 +78,7 @@
       "type": "image",
       "src": "/images/hero-main-screening.jpg",
       "ratio": "4:5",
-      "alt": "Main Screening hero image",
+      "alt": "Host on stage at ACMI under the \"Arunika: The Ascending Light of Cinema\" screen, 20th IFF Main Screening",
       "location": "/main-screening hero",
       "recommended": "1600x2000"
     },
@@ -104,7 +104,7 @@
       "type": "image",
       "src": "/images/faq-hero.jpg",
       "ratio": "4:5",
-      "alt": "Filmmaker holding a vintage film camera",
+      "alt": "Friends sitting together on a picnic rug at Under the Stars, 20th IFF",
       "location": "/faq hero",
       "recommended": "1600x2000"
     },
@@ -112,7 +112,7 @@
       "type": "image",
       "src": "/images/about-hero.jpg",
       "ratio": "3:2",
-      "alt": "Festival committee at ACMI",
+      "alt": "Audience in the red seats of an ACMI cinema at the 20th IFF",
       "location": "/about hero",
       "recommended": "2100x1400"
     },
@@ -120,7 +120,7 @@
       "type": "image",
       "src": "/images/sponsors-hero.jpg",
       "ratio": "3:2",
-      "alt": "Festival night crowd",
+      "alt": "Q&A on stage at ACMI in front of the 20th IFF sponsor screen",
       "location": "/sponsors header",
       "recommended": "2100x1400"
     },
@@ -274,7 +274,7 @@
       "type": "image",
       "src": "/images/stills/sfc-1.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Short Film Competition",
+      "alt": "Pinboard with the Short Film Competition poster, from the 20th IFF SFC trailer",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -282,7 +282,7 @@
       "type": "image",
       "src": "/images/stills/sfc-2.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Short Film Competition",
+      "alt": "Park bench scene from the 20th IFF Short Film Competition trailer",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -290,7 +290,7 @@
       "type": "image",
       "src": "/images/stills/sfc-3.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Short Film Competition",
+      "alt": "Melbourne tram street scene from the 20th IFF Short Film Competition trailer",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -298,7 +298,7 @@
       "type": "image",
       "src": "/images/stills/uts-1.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Under the Stars",
+      "alt": "Under the Stars picnic lawn with the Melbourne skyline behind, 20th IFF",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -306,7 +306,7 @@
       "type": "image",
       "src": "/images/stills/uts-2.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Under the Stars",
+      "alt": "Live music performance at Under the Stars, 20th IFF",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -314,7 +314,7 @@
       "type": "image",
       "src": "/images/stills/uts-3.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Under the Stars",
+      "alt": "Open-air screening at night at Under the Stars, 20th IFF",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -322,7 +322,7 @@
       "type": "image",
       "src": "/images/stills/edu-1.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Educational Screening",
+      "alt": "Students in an ACMI cinema at the 20th IFF Educational Screening",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -330,7 +330,7 @@
       "type": "image",
       "src": "/images/stills/edu-2.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Educational Screening",
+      "alt": "Ketupat weaving workshop with students at the 20th IFF Educational Screening",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -338,7 +338,7 @@
       "type": "image",
       "src": "/images/stills/edu-3.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Educational Screening",
+      "alt": "Indonesian traditional dance performance at the 20th IFF Educational Screening",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -346,7 +346,7 @@
       "type": "image",
       "src": "/images/stills/exhibition-1.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Film Exhibition",
+      "alt": "Framed vintage photograph on the 20th IFF photo wall",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -354,7 +354,7 @@
       "type": "image",
       "src": "/images/stills/exhibition-2.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Film Exhibition",
+      "alt": "Retro enamel plates and props on display at the 20th IFF Main Screening",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -362,7 +362,7 @@
       "type": "image",
       "src": "/images/stills/exhibition-3.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Film Exhibition",
+      "alt": "Giant \"20\" anniversary letters among paintings at the 20th IFF",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -370,7 +370,7 @@
       "type": "image",
       "src": "/images/stills/main-1.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Main Screening",
+      "alt": "Audience gathering outside ACMI Cinema at the 20th IFF Main Screening",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -378,7 +378,7 @@
       "type": "image",
       "src": "/images/stills/main-2.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Main Screening",
+      "alt": "Stage at ACMI with the Arunika Main Screening title on the big screen",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -386,7 +386,7 @@
       "type": "image",
       "src": "/images/stills/main-3.jpg",
       "ratio": "4:3",
-      "alt": "Still from the Main Screening",
+      "alt": "Guests at the 20th IFF Main Screening at ACMI",
       "location": "Home: 3D film strip (journey)",
       "recommended": "1600x1200 (landscape photo)"
     },
@@ -394,7 +394,7 @@
       "type": "image",
       "src": "/images/support/food-po-1.jpg",
       "ratio": "4:3",
-      "alt": "Nasi kuning and java tea from Food Pre-Order 1",
+      "alt": "Nasi uduk plate from the IFF food pre-order fundraiser",
       "location": "\"Support us\" card (home + /sponsors)",
       "recommended": "1200x900"
     },
@@ -426,7 +426,7 @@
       "type": "image",
       "src": "/images/support/uts-booth.jpg",
       "ratio": "4:3",
-      "alt": "The IFF booth at Under the Stars",
+      "alt": "The Indonesian Film Festival booth at Under the Stars, 20th IFF",
       "location": "\"Support us\" card (home + /sponsors)",
       "recommended": "1200x900"
     },
@@ -482,7 +482,7 @@
       "type": "image",
       "src": "/images/tickets-hero.jpg",
       "ratio": "4:5",
-      "alt": "Festival audience",
+      "alt": "Audience queueing at the ACMI Cinema 1 entrance for the 20th IFF Main Screening",
       "location": "/tickets hero",
       "recommended": "1600x2000"
     },

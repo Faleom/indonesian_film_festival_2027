@@ -105,6 +105,9 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   Sales on / off shows the switch *and* what visitors see ("Buyable now" needs Stripe too).
   Tested against a local Postgres: switching Main Screening on/off made its tickets
   buyable/disabled on `/tickets`; merch and SFC likewise.
+- **Cursor simplified:** the halftone ring that trailed the pointer and the ink trail are
+  gone (laggy, a full-screen canvas). The pointer is just the system cursor drawn as an ink
+  dot; links and buttons show the normal hand.
 - **Scroll benchmark** for the Safari stutter: `?perf=auto` scrolls the page once per
   setting (everything on, each suspect off, everything off) and shows a table. Run it in
   Safari and Chrome/Opera on the same Mac and compare.

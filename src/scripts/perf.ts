@@ -13,7 +13,7 @@
  * Switches (comma separated):
  *   grain    film grain overlay           lenis    smooth scrolling (native scroll)
  *   3d       all WebGL scenes             ph       placeholder dot animation
- *   cursor   ink cursor + trail           rules    ink rules + wave edge
+ *   cursor   ink-dot cursor               rules    ink rules + wave edge
  *   reveals  scroll reveals (content shows straight away)
  *
  * The choice is kept for the browser tab (sessionStorage), so it survives
@@ -29,7 +29,7 @@ const CONFIGS: { label: string; off: string[] }[] = [
   { label: 'no grain', off: ['grain'] },
   { label: 'no placeholder dots', off: ['ph'] },
   { label: 'no ink rules / wave', off: ['rules'] },
-  { label: 'no ink cursor', off: ['cursor'] },
+  { label: 'no ink-dot cursor', off: ['cursor'] },
   { label: 'no scroll reveals', off: ['reveals'] },
   { label: 'everything off', off: ALL },
   { label: 'everything on (again)', off: [] },

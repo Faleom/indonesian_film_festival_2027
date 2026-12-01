@@ -184,7 +184,7 @@ function init() {
   // strip re-inking its own stage: that used to make the off-screen hero
   // redraw on every event change while scrolling the strip.
   themeObserver = new MutationObserver((records) => {
-    if (records.every((r) => (r.target as Element).closest('.strip3d__stage, .cursor'))) return;
+    if (records.every((r) => (r.target as Element).closest('.strip3d__stage'))) return;
     instances.forEach((i) => i.handle?.refreshColours());
   });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true });

@@ -194,7 +194,7 @@ export async function mountFilmStrip(
   // While pinned, the stage fills the screen, so only it (and the custom
   // cursor on top) needs the event's colours. Outside the pin they inherit
   // the page theme again.
-  const themed = () => [stage, document.querySelector<HTMLElement>('.cursor')].filter((el): el is HTMLElement => !!el);
+  const themed = () => [stage];
   let stageTheme: string | undefined;
   const setStageTheme = (theme: string | undefined) => {
     if (theme === stageTheme) return;

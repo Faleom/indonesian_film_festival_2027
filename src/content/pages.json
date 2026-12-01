@@ -266,6 +266,12 @@
       "sfc": "Submit your film",
       "edu": "Book for your school",
       "eduSubject": "Educational Screening booking"
+    },
+    "reel": {
+      "hint": "Swipe to play the reel",
+      "prev": "Back",
+      "next": "Play on",
+      "label": "{event}: animated reel. Swipe sideways, or use the arrow buttons or arrow keys."
     }
   },
   "tickets": {

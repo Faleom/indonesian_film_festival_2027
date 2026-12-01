@@ -1,11 +1,20 @@
 ---
-/** Animated opening with visible event information and a horizontal 3D story.
- * Motion off, no JS and unavailable WebGL keep the regular information hero.
+/**
+ * Event page hero.
+ *   - Motion off / no JS / no WebGL: the regular information hero (Hero).
+ *   - Otherwise: the event's 3D scene (events.json `heroScene`, scripts/three/events/*)
+ *     as a sideways "reel". Swiping (or the arrow buttons / arrow keys) scrolls
+ *     .event-reel__scroll horizontally; eventScene.ts turns that into the scene's
+ *     progress --p, and the overlay beats fade on it:
+ *       intro title -> tagline -> summary -> final title (on the screen / frame / page)
+ *     The bottom bar (date, time, venue, tickets) stays put the whole time.
+ * Copy: pages.json -> event.reel.
  */
 import Hero from '../sections/Hero.astro';
 import Button from '../ui/Button.astro';
 import Kicker from '../typography/Kicker.astro';
 import DisplayTitle from '../typography/DisplayTitle.astro';
+import pages from '../../content/pages.json';
 import { eventCta, type EventEntry } from '../../lib/content';
 
 interface Props {
@@ -16,10 +25,12 @@ interface Props {
 const { event, hasLineup } = Astro.props;
 const e = event.data;
 const cta = eventCta(event);
+const reel = pages.event.reel;
 ---
 
 <div class="event-reel" data-event-reel>
-  <div class="event-reel__scroll" data-event-scroll tabindex="0" aria-label="Event overview and animation; swipe horizontally or use the controls">
+  <div class="event-reel__scroll" data-event-scroll tabindex="0" aria-label={reel.label.replace('{event}', e.name)}>
+    <!-- Static layout: no JS, reduced motion, no WebGL -->
     <div class="event-reel__overview">
       <Hero
         title={e.title}
@@ -36,57 +47,56 @@ const cta = eventCta(event);
       >
         <Fragment slot="actions">
           <Button href={cta.href} external={cta.external}>{cta.label}</Button>
-          {e.heroScene && <button type="button" class="btn btn--ghost event-reel__open" data-animation-open>See animation <span aria-hidden="true">&gt;&gt;</span></button>}
           {hasLineup && <Button href="#lineup" variant="ghost">{e.lineupTitle}</Button>}
         </Fragment>
       </Hero>
     </div>
-<section class="ev3d" data-halftone-3d={e.heroScene ? 'event' : undefined} data-scene={e.heroScene} data-live-layout aria-label={e.name + ' animation'}>
-  <div class="ev3d__stage" data-ev3d-stage>
-    <!-- Live overlay over the 3D scene -->
-    <h1 class="sr-only">{e.name}</h1>
-    <div class="ev3d__overlay container-page">
-      <div class="ev3d__top">
-        <span class="ev3d__chip"><Kicker tone="accent" as="span">{e.kicker}</Kicker></span>
-        {e.heroSlate && <span class="ev3d__slate" aria-hidden="true">{e.heroSlate}</span>}
-      </div>
 
-      <div class="ev3d__title ev3d__title--intro" aria-hidden="true">
-        <DisplayTitle as="p" lines={e.title} script={e.script} reveal={false} />
-      </div>
+    <section class="ev3d" data-halftone-3d={e.heroScene ? 'event' : undefined} data-scene={e.heroScene} data-live-layout aria-label={e.name}>
+      <div class="ev3d__stage" data-ev3d-stage>
+        <h1 class="sr-only">{e.name}</h1>
+        <!-- Live overlay over the 3D scene -->
+        <div class="ev3d__overlay container-page">
+          <div class="ev3d__top">
+            <span class="ev3d__chip"><Kicker tone="accent" as="span">{e.kicker}</Kicker></span>
+            {e.heroSlate && <span class="ev3d__slate" aria-hidden="true">{e.heroSlate}</span>}
+          </div>
 
-      <p class="ev3d__swipe-hint"><span>swipe to see interactive information</span><span class="ev3d__swipe-icon" aria-hidden="true">&gt;&gt;</span></p>
+          <div class="ev3d__title ev3d__title--intro" aria-hidden="true">
+            <DisplayTitle as="p" lines={e.title} script={e.script} reveal={false} />
+          </div>
 
-      <p class="ev3d__beat ev3d__beat--1">{e.tagline}</p>
-      <p class="ev3d__beat ev3d__beat--2">{e.summary}</p>
+          <p class="ev3d__beat ev3d__beat--1">{e.tagline}</p>
+          <p class="ev3d__beat ev3d__beat--2">{e.summary}</p>
 
-      <div class="ev3d__title ev3d__title--final" aria-hidden="true">
-        <DisplayTitle as="p" lines={e.title} script={e.script} reveal={false} align="center" scriptAlign="center" />
-        <p class="ev3d__final-date">{e.dateLabel}</p>
-      </div>
+          <div class="ev3d__title ev3d__title--final" aria-hidden="true">
+            <DisplayTitle as="p" lines={e.title} script={e.script} reveal={false} align="center" scriptAlign="center" />
+            <p class="ev3d__final-date">{e.dateLabel}</p>
+          </div>
 
-      <div class="ev3d__bar">
-        <p class="ev3d__description">{e.tagline}</p>
-        <dl class="ev3d__meta">
-          <div><dt>Date</dt><dd>{e.dateLabel}</dd></div>
-          <div><dt>Time</dt><dd>{e.time}</dd></div>
-          <div><dt>Venue</dt><dd>{e.venue}</dd></div>
-        </dl>
-        <div class="flex flex-wrap gap-3">
-          <Button href={cta.href} external={cta.external}>{cta.label}</Button>
-          <button type="button" class="btn btn--ghost" data-animation-open>See animation <span aria-hidden="true">&gt;&gt;</span></button>
-          {hasLineup && <Button href="#lineup" variant="ghost">{e.lineupTitle}</Button>}
+          <!-- Reel controls: the hint fades once the reel starts moving. -->
+          <button type="button" class="event-reel__arrow event-reel__arrow--prev" data-reel-prev aria-label={reel.prev}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" class="event-reel__arrow event-reel__arrow--next" data-reel-next aria-label={reel.next}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <p class="event-reel__hint" aria-hidden="true">{reel.hint}</p>
+
+          <div class="ev3d__bar">
+            <dl class="ev3d__meta">
+              <div><dt>Date</dt><dd>{e.dateLabel}</dd></div>
+              <div><dt>Time</dt><dd>{e.time}</dd></div>
+              <div><dt>Venue</dt><dd>{e.venue}</dd></div>
+            </dl>
+            <div class="ev3d__actions">
+              <Button href={cta.href} external={cta.external}>{cta.label}</Button>
+              {hasLineup && <Button href="#lineup" variant="ghost">{e.lineupTitle}</Button>}
+            </div>
+          </div>
         </div>
-        <p class="ev3d__cue" aria-hidden="true">Swipe right <span aria-hidden="true">&gt;&gt;</span></p>
       </div>
-    </div>
-  </div>
-</section>
-  </div>
-  <div class="event-reel__controls container-page" aria-label="Animation controls">
-    <button type="button" class="btn btn--ghost" data-animation-back>Back to information</button>
-    <span>Swipe right to explore the animation</span>
-    <button type="button" class="btn btn--ghost" data-animation-next>Continue <span aria-hidden="true">&gt;&gt;</span></button>
+    </section>
   </div>
 </div>
 

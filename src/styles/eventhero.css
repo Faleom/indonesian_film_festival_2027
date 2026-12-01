@@ -206,18 +206,26 @@
   .ev3d__cue { display: none; }
   .ev3d__title--intro { bottom: 6rem; }
 }
-/* Event information stays first; the preserved scene unfolds to its right. */
+/* ---------- Reel (EventHero3D.astro, scripts/three/eventReel.ts) ----------
+ * With the 3D scene live, the hero is a sideways reel: .event-reel__scroll
+ * scrolls horizontally over a 400%-wide .ev3d whose stage sticks to the left,
+ * and the scene plays as it scrolls. Without it, the static overview shows.
+ * The stage fits the screen under the site header, so the bottom bar (facts +
+ * tickets) is always in view.
+ */
 .event-reel__scroll { container-type: inline-size; }
-.event-reel__controls, .event-reel__open { display: none; }
 .event-reel .ev3d { display: none; }
 .event-reel:has(.is-3d) .event-reel__scroll {
   display: flex;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scrollbar-width: none;
   position: relative;
 }
+.event-reel:has(.is-3d) .event-reel__scroll::-webkit-scrollbar { display: none; }
+.event-reel__scroll:focus-visible { outline: 3px solid var(--c-primary); outline-offset: -3px; }
 .event-reel__overview { flex: 0 0 100%; min-width: 0; }
-.event-reel:has(.is-3d) .event-reel__open { display: inline-flex; }
+.event-reel:has(.is-3d) .event-reel__overview { display: none; }
 .event-reel .ev3d.is-3d {
   display: block;
   flex: 0 0 400%;
@@ -230,67 +238,94 @@
   left: 0;
   top: auto;
   width: 100cqw;
-  height: min(850px, 85svh);
+  height: calc(100vh - var(--header-h, 8.25rem));
+  height: calc(100svh - var(--header-h, 8.25rem));
   min-height: 30rem;
+  max-height: 60rem;
+  border-bottom: 3px double var(--c-black);
 }
-.event-reel:has(.is-3d) .event-reel__controls {
-  display: flex;
-  flex-wrap: wrap;
+.event-reel .ev3d__top { top: 1.25rem; }
+.event-reel .ev3d__title--intro { bottom: 7.5rem; }
+
+/* Bottom bar: facts left, tickets right. A thin line on top fills as the reel plays. */
+.event-reel .ev3d__bar {
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1rem;
-  border-block: 1px solid var(--c-black);
-}
-.event-reel__controls span { font-family: var(--ff-typewriter); font-size: .8rem; }
-.event-reel .ev3d__cue { opacity: 1; }
-.event-reel .ev3d__cue span { animation: none; }
-/* Open on the live scene, with the same useful details as the fallback hero. */
-.event-reel:has(.is-3d) .event-reel__overview { display: none; }
-.event-reel .ev3d.is-3d .ev3d__stage {
-  height: max(760px, 90svh);
-}
-.event-reel .ev3d__description {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: clamp(1rem, 1.7vw, 1.35rem);
-}
-.event-reel .ev3d__meta { display: flex; }
-.event-reel .ev3d__title--intro { bottom: 14rem; }
-.ev3d__swipe-hint {
-  opacity: clamp(0, calc(1 - var(--p) * 12), 1);
-  will-change: opacity;
-  position: absolute;
-  left: 50%;
-  bottom: calc(9rem - 44px);
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 3rem);
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 0.85rem 1.25rem;
+  gap: 0.75rem 2rem;
+  padding-block: 0.85rem calc(0.85rem + env(safe-area-inset-bottom));
   background: var(--c-offwhite);
-  border: 2px solid var(--c-black);
-  box-shadow: 4px 4px 0 var(--c-black);
-  margin: 0;
-  text-align: center;
-  font-family: var(--ff-body);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
+  border-top: 1px solid var(--c-black);
+}
+.event-reel .ev3d__bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 4px;
+  width: calc(var(--p) * 100%);
+  background: var(--c-primary);
+}
+.event-reel .ev3d__meta { display: flex; gap: 0.25rem 1.75rem; font-size: 0.8rem; }
+.ev3d__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Arrows on the stage edges + one hint that fades once the reel moves. */
+.event-reel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  margin-top: -2.5rem; /* centred on the picture above the bar */
   color: var(--c-black);
+  background: var(--c-offwhite);
+  border: 1.5px solid var(--c-black);
+  box-shadow: 3px 3px 0 var(--c-black);
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
-.ev3d__swipe-icon {
-  flex-shrink: 0;
-  font-size: 28px;
-  line-height: 1;
-  color: var(--c-text-accent);
+.event-reel__arrow svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: square; }
+.event-reel__arrow:hover { background: var(--c-primary); color: var(--c-on-primary); }
+.event-reel__arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--c-black); }
+.event-reel__arrow:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+.event-reel__arrow--prev { left: 1rem; }
+.event-reel__arrow--next { right: 1rem; }
+@media (min-width: 768px) {
+  .event-reel__arrow--prev { left: 2rem; }
+  .event-reel__arrow--next { right: 2rem; }
 }
+.event-reel[data-at='start'] .event-reel__arrow--prev,
+.event-reel[data-at='end'] .event-reel__arrow--next { opacity: 0; pointer-events: none; }
+
+.event-reel__hint {
+  position: absolute;
+  top: 50%;
+  right: 5.75rem;
+  z-index: 3;
+  margin: -2.5rem 0 0;
+  transform: translateY(-50%);
+  padding: 0.45rem 0.7rem;
+  font-family: var(--ff-typewriter);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-offwhite);
+  background: var(--c-black);
+  opacity: clamp(0, calc(1 - var(--p) * 20), 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.event-reel__hint::after { content: ' →'; color: var(--c-light); }
+@media (min-width: 768px) { .event-reel__hint { right: 6.75rem; } }
+
 @media (max-width: 767px) {
-  .event-reel .ev3d.is-3d .ev3d__stage { height: max(820px, 100svh); }
-  .event-reel .ev3d__title--intro { bottom: 24rem; }
-  .ev3d__swipe-hint { bottom: calc(18.5rem - 44px); gap: .75rem; }
-  .event-reel .ev3d__meta { flex-direction: column; gap: .5rem; width: 100%; }
-  .event-reel .ev3d__meta div { display: grid; grid-template-columns: 4rem 1fr; }
+  .event-reel .ev3d__bar { gap: 0.6rem; }
+  .event-reel .ev3d__meta { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; width: 100%; font-size: 0.75rem; }
+  .event-reel .ev3d__meta div { display: contents; }
+  .ev3d__actions { width: 100%; }
+  .ev3d__actions > * { flex: 1 1 auto; justify-content: center; }
+  .event-reel .ev3d__title--intro { bottom: 11.5rem; }
+  .event-reel__arrow { width: 2.75rem; height: 2.75rem; margin-top: -5rem; }
+  .event-reel__hint { right: 4.25rem; margin-top: -5rem; max-width: 9.5rem; white-space: normal; font-size: 0.6875rem; line-height: 1.35; text-align: right; }
 }

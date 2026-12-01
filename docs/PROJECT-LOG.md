@@ -105,6 +105,11 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   Sales on / off shows the switch *and* what visitors see ("Buyable now" needs Stripe too).
   Tested against a local Postgres: switching Main Screening on/off made its tickets
   buyable/disabled on `/tickets`; merch and SFC likewise.
+- **Event hero reel tidied** (after the 16 Nov change to a sideways reel): one bottom bar
+  (date, time, venue + tickets), arrow buttons on the stage edges, a single "Swipe to play
+  the reel" hint that fades as it moves, a progress line on the bar. Removed the duplicate
+  "See animation" / "Swipe right" cues and the controls row; the stage fits the screen under
+  the header so the tickets button is always visible. Copy in `pages.json` → `event.reel`.
 - **Cursor simplified:** the halftone ring that trailed the pointer and the ink trail are
   gone (laggy, a full-screen canvas). The pointer is just the system cursor drawn as an ink
   dot; links and buttons show the normal hand.

@@ -696,6 +696,7 @@ textarea.field__input { min-height: 8rem; resize: vertical; }
   inset: 0;
   pointer-events: none;
   opacity: var(--clear);
+  will-change: opacity; /* fades with --hero-p every frame: no repaint of its filters */
 }
 .hero3d__decor > * { transition: none; }
 /* Parallax pieces move every frame: own compositor layers, so moving them

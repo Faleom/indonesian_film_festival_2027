@@ -7,6 +7,8 @@
  * Output is transparent where there's no ink, so the page's paper shows through.
  * Empty background (alpha 0 in the scene render) prints nothing.
  */
+import { CANVAS_OUT } from './canvasOut';
+
 export const halftoneVertex = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -82,5 +84,6 @@ export const halftoneFragment = /* glsl */ `
     alpha *= 1.0 - uGrain * 0.18 * hash(gl_FragCoord.xy + floor(uTime * 12.0));
 
     gl_FragColor = vec4(rgb, alpha);
+    ${CANVAS_OUT}
   }
 `;

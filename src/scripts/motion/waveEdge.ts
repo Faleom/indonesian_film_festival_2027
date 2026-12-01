@@ -29,6 +29,7 @@ interface Edge {
   swellX: number; // eased pointer position (0..1)
   swell: number; // eased swell amount (px)
   visible: boolean;
+  box: { top: number; left: number; right: number; width: number };
 }
 
 /** Smooth closed shape: Catmull-Rom through the points, then up to the top edge. */
@@ -59,12 +60,26 @@ export function waveEdges(lenis: Lenis | undefined): Cleanup {
     swellX: 0.5,
     swell: 0,
     visible: false,
+    box: { top: -1e4, left: 0, right: 0, width: 1 },
   }));
+
+  // The edge's box, read in event handlers (scroll, pointer, resize), where
+  // layout is still clean, never in the ticker: there it came right after the
+  // hero and the rules had written styles, and forced a layout every frame
+  // (Dec 2026, Safari stutter).
+  const measure = () => {
+    for (const e of edges) {
+      if (!e.visible) continue;
+      const b = e.el.getBoundingClientRect();
+      e.box = { top: b.top, left: b.left, right: b.right, width: b.width || 1 };
+    }
+  };
 
   const io = new IntersectionObserver((entries) =>
     entries.forEach((e) => {
       const edge = edges.find((x) => x.el === e.target);
       if (edge) edge.visible = e.isIntersecting;
+      measure();
     }),
   );
   edges.forEach((e) => io.observe(e.el));
@@ -73,15 +88,18 @@ export function waveEdges(lenis: Lenis | undefined): Cleanup {
   const onMove = (e: PointerEvent) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
+    measure();
   };
   window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('resize', measure);
 
   const tick = (time: number, dtMs: number) => {
     const k = Math.min(1, (dtMs / 16.67) * 0.06); // easing per frame
     const scroll = Math.min(Math.abs(lenis?.velocity ?? 0) * 0.6, 12);
     for (const e of edges) {
       if (!e.visible) continue;
-      const box = e.el.getBoundingClientRect();
+      const box = e.box;
       const dy = pointer.y - (box.top + BAND_TOP + BASE);
       const near = Math.abs(dy) < REACH && pointer.x >= box.left && pointer.x <= box.right;
       // The swell rises toward the pointer (above the edge: up, below: down).
@@ -110,5 +128,7 @@ export function waveEdges(lenis: Lenis | undefined): Cleanup {
     gsap.ticker.remove(tick);
     io.disconnect();
     window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('scroll', measure);
+    window.removeEventListener('resize', measure);
   };
 }

@@ -8,6 +8,8 @@
  * Dot size carries the tone, like a halftone screen. A second draw (uKeyPass)
  * prints the camera's shadows in the theme dark, slightly out of register.
  */
+import { CANVAS_OUT } from './canvasOut';
+
 export const particleVertex = /* glsl */ `
   attribute vec3 aCam;
   attribute vec3 aCamNormal;
@@ -107,5 +109,6 @@ export const particleFragment = /* glsl */ `
     // Ink grain, re-rolled uGrainFps times a second.
     alpha *= 0.82 + 0.18 * hash(gl_FragCoord.xy + floor(uTime * uGrainFps));
     gl_FragColor = vec4(colour, alpha * (uKeyPass > 0.5 ? 0.85 : 1.0));
+    ${CANVAS_OUT}
   }
 `;

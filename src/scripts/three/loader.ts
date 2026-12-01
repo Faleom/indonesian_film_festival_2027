@@ -18,6 +18,7 @@
  * Budget: max one heavy 3D scene per page, two on home (see CLAUDE.md).
  */
 import type { SceneHandle } from './scene';
+import { perfOff } from '../perf';
 
 interface Instance {
   handle?: SceneHandle;
@@ -90,6 +91,7 @@ function webglAvailable(): boolean {
 
 function canRunLive(): boolean {
   if (exportMode) return true;
+  if (perfOff('3d')) return false; // ?perf&off=3d (scripts/perf.ts)
   return document.documentElement.dataset.motion === 'on' && webglAvailable();
 }
 

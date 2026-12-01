@@ -8,8 +8,12 @@
   --paper-crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.0035 0.005' numOctaves='5' seed='14' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='6' diffuseConstant='1.05' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='235' elevation='48'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.34' intercept='0.7'/%3E%3CfeFuncG type='linear' slope='0.34' intercept='0.7'/%3E%3CfeFuncB type='linear' slope='0.34' intercept='0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
   /* Fine speckle: high-frequency noise, very faint. */
   --paper-speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 1.4 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
-  /* Grain overlay: grey noise for a multiply layer above everything. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Grain overlay: transparent black noise, drawn with normal blending above
+     everything. Its alpha is (1 - grey) of the old grey noise, so it darkens
+     the page exactly like the old multiply layer did (measured: <= 1/255 per
+     channel), without mix-blend-mode: Safari blends a full-screen multiply
+     layer with the whole page on every frame (Dec 2026, Safari stutter). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0' result='s'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='gamma' exponent='0.4167'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 0 1'/%3E%3CfeComposite in2='s' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 .paper {
@@ -65,6 +69,5 @@
   pointer-events: none;
   background-image: var(--grain);
   background-size: 200px 200px;
-  mix-blend-mode: multiply;
   opacity: 0.16;
 }

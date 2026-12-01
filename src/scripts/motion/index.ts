@@ -5,6 +5,8 @@
  *
  * Kill switch: <html data-motion="on|off">, set before paint by MotionHead.astro.
  */
+import { startPerfHud } from '../perf';
+
 type Engine = typeof import('./engine');
 
 const root = document.documentElement;
@@ -42,6 +44,7 @@ function setupReplayButtons() {
 }
 
 document.addEventListener('astro:page-load', async () => {
+  startPerfHud();
   setupToggle();
   setupReplayButtons();
   if (!motionOn()) return;

@@ -17,7 +17,7 @@
 - Payments: **Stripe Checkout**, one route for tickets, merch and the SFC entry fee (`/api/checkout`, webhook `/api/stripe/webhook`). Prices are always read on the server from `src/content`, never trusted from the browser.
 - Database: Postgres (Supabase), Drizzle schema in `src/server/db/schema.ts`, SQL migrations in `drizzle/`.
 - Email: Resend. Buyer/sender emails go to the address typed in the form; admin notifications go to `ADMIN_NOTIFY_EMAILS` (comma separated). Tickets are emailed with a QR code + code (no Apple/Google Wallet).
-- Hidden admin (`/admin`, unlocked with `ADMIN_KEY`): analytics, ticket sales on/off per event, orders, emails, submissions, check-in.
+- Hidden admin (`/admin`, unlocked with `ADMIN_KEY`; TEMPORARILY open without a keyword, `src/server/admin/open.ts`, lock before sales open): analytics, ticket sales on/off per event, orders, emails, submissions, check-in.
 - Everything must still build and render without any env vars set (features just show "not available yet"). See `docs/SETUP-BACKEND.md`.
 - All content comes from local files in `src/content` (JSON / Markdown).
 
@@ -117,6 +117,8 @@ Full story in `docs/PROJECT-LOG.md`. Break these and iPhones/mid-range Androids 
 - Never re-theme `<body>` during scroll animations; the film strip re-inks only its own stage.
 - 3D: render the scene behind the halftone at dot resolution, cap at 60 fps (`frameLoop` in `src/scripts/three/post.ts`), use time-based easing (`ease`), build heavy scenes behind the loader or when idle (never as they scroll in), and render/tick only while visible.
 - Don't read layout every frame after writing styles; cache positions.
+- Safari repaints CSS `filter`, `mask`, `clip-path` and `mix-blend-mode` on the CPU: never change them every frame (step them, or animate only transform/opacity of an element with its own layer), and no full-screen blend-mode layers. Check suspects with `?perf&off=…` (`src/scripts/perf.ts`).
+- WebGL canvases are premultiplied; a shader that draws straight to the canvas ends with `CANVAS_OUT`.
 - Defaults: hero and film strip use the "solid" looks (`?hero=classic`, `?strip=classic` keep the old ones).
 - After motion/3D/layout changes, ask the user to check on an iPhone (Safari) and a mid-range Android (Galaxy A56).
 

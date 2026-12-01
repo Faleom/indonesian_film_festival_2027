@@ -10,6 +10,7 @@
  *   body[data-reprint]           theme colour re-prints over the page on load
  */
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type Lenis from 'lenis';
 
 type Cleanup = () => void;
@@ -18,21 +19,28 @@ const desktop = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 /** Placeholder dots shrink as an image scrolls to the centre; real halftones drift in scale. */
 export function scrollDots(): Cleanup {
   const tweens: gsap.core.Tween[] = [];
+  const triggers: ScrollTrigger[] = [];
   // Not the hero's clippings: they sit in a pinned stage, so the tween would
   // repaint their blur/contrast filters on every frame of the hero animation.
+  //
+  // The dots shrink in a few printed steps, not continuously: every change
+  // repaints the placeholder's blur + contrast filter and its blend modes,
+  // which Safari does on the CPU. Per scroll frame that made every page with
+  // placeholders stutter in Safari (Dec 2026); 6 steps = 6 repaints per image.
+  const STEPS = 6;
   document.querySelectorAll<HTMLElement>('.ph:not(.hero3d__decor .ph)').forEach((el) => {
-    tweens.push(
-      gsap.fromTo(
-        el,
-        { '--dot': '13px', '--dot-blur': '6px' },
-        {
-          '--dot': '7px',
-          '--dot-blur': '3.2px',
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top bottom', end: 'center 40%', scrub: true },
-        },
-      ),
-    );
+    let step = -1;
+    const apply = (p: number) => {
+      const next = Math.round(p * STEPS);
+      if (next === step) return;
+      step = next;
+      const t = step / STEPS;
+      el.style.setProperty('--dot', `${(13 - 6 * t).toFixed(2)}px`);
+      el.style.setProperty('--dot-blur', `${(6 - 2.8 * t).toFixed(2)}px`);
+    };
+    const st = ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'center 40%', onUpdate: (self) => apply(self.progress) });
+    apply(st.progress);
+    triggers.push(st);
   });
   document.querySelectorAll<HTMLElement>('.media--halftone > *').forEach((el) => {
     el.style.willChange = 'transform';
@@ -40,7 +48,10 @@ export function scrollDots(): Cleanup {
       gsap.fromTo(el, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }),
     );
   });
-  return () => tweens.forEach((t) => (t.scrollTrigger?.kill(), t.kill()));
+  return () => {
+    triggers.forEach((t) => t.kill());
+    tweens.forEach((t) => (t.scrollTrigger?.kill(), t.kill()));
+  };
 }
 
 /** Clippings tilt toward the pointer and lift off the page. */

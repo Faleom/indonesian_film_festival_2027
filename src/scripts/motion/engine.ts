@@ -12,6 +12,7 @@ import { startCursor, type CursorHandle } from './cursor';
 import { clippingTilt, foldingAccordions, inkWipes, marquees, reprint, scrollDots } from './effects';
 import { inkRules } from './inkRule';
 import { waveEdges } from './waveEdge';
+import { perfOff } from '../perf';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -48,20 +49,35 @@ export function start({ navigated = false } = {}) {
   stop();
 
   // Smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync.
-  lenis = new Lenis({ autoRaf: false, lerp: 0.12 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(raf);
+  // ?perf&off=lenis (scripts/perf.ts): native scrolling, for comparison.
+  if (!perfOff('lenis')) {
+    lenis = new Lenis({ autoRaf: false, lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+  }
+  // First in the ticker (prioritize): the 3D scenes tick later in the same
+  // frame (post.ts frameLoop) and must see this frame's scroll position.
+  gsap.ticker.add(raf, false, true);
   gsap.ticker.lagSmoothing(0);
 
-  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+  if (!perfOff('reveals')) document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     const handle = buildReveal(el);
     if (handle) reveals.set(el, handle);
   });
 
   document.addEventListener('toggle', onToggle, true);
   document.addEventListener('click', onAnchorClick, true);
-  cursor = startCursor();
-  cleanups = [scrollDots(), clippingTilt(), foldingAccordions(), marquees(lenis), reprint(navigated), inkRules(lenis), waveEdges(lenis), inkWipes()];
+  if (!perfOff('cursor')) cursor = startCursor();
+  const none = () => () => {};
+  cleanups = [
+    perfOff('ph') ? none() : scrollDots(),
+    clippingTilt(),
+    foldingAccordions(),
+    marquees(lenis),
+    reprint(navigated),
+    perfOff('rules') ? none() : inkRules(lenis),
+    perfOff('rules') ? none() : waveEdges(lenis),
+    inkWipes(),
+  ];
   ScrollTrigger.refresh();
 }
 

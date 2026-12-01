@@ -11,6 +11,7 @@
  * Grain is fixed to the surface too (no flicker). Scrolling fast still runs
  * the riso "too hot": coarser dots, plates slipping out of register.
  */
+import { CANVAS_OUT } from './canvasOut';
 import { Color, DoubleSide, Matrix3, ShaderMaterial, Vector2, type Camera, type Scene, type Texture, type WebGLRenderer } from 'three';
 
 /** Knobs to play with. */
@@ -101,6 +102,7 @@ const pictureFragment = /* glsl */ `
     c.a *= 1.0 - uGrain * 0.22 * step(0.72, hash(floor(vUv * vec2(700.0, 700.0 / uAspect))));
     if (c.a < 0.01) discard;
     gl_FragColor = c;
+    ${CANVAS_OUT}
   }
 `;
 
@@ -121,6 +123,7 @@ const borderFragment = /* glsl */ `
     c.a *= 1.0 - uGrain * 0.3 * step(0.7, hash(floor(vUv * vec2(900.0, 730.0))));
     if (c.a < 0.01) discard;
     gl_FragColor = c;
+    ${CANVAS_OUT}
   }
 `;
 

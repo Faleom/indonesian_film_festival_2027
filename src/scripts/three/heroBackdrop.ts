@@ -7,6 +7,7 @@
  * Until the real file exists (media key "hero-bg-video"), a slow procedural
  * pattern stands in so the effect can be judged.
  */
+import { CANVAS_OUT } from './canvasOut';
 import {
   Color,
   LinearFilter,
@@ -88,6 +89,7 @@ const fragment = /* glsl */ `
     float cov = smoothstep(r + aa, r - aa, dist);
     if (cov < 0.01) discard;
     gl_FragColor = vec4(uInk, cov * uOpacity);
+    ${CANVAS_OUT}
   }
 `;
 

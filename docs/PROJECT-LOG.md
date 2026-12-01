@@ -73,6 +73,33 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
   Resend (no keys in this environment; the flow was tested with a local Postgres and
   signed test webhooks).
 
+### 1 Dec 2026: Safari stutter, open admin
+
+- **Animations stuttered in Safari (Mac) but were smooth in Opera/Chrome.** Chromium draws
+  CSS filters, masks and blend modes on the GPU; Safari draws many of them on the CPU and
+  repaints them whenever a CSS variable they depend on changes. Fixes (look unchanged):
+  - Placeholder dots (`scrollDots`) shrink in 6 steps instead of every scroll frame (each
+    change repainted a blur + `contrast(14)` filter and two blend modes per image).
+  - Grain overlay: no `mix-blend-mode`. Transparent black noise with normal blending gives
+    the same pixels as the old multiply layer (measured ≤ 1/255); the layer is 200 px of
+    overscan instead of 200% × 200% of the screen. Cursor trail: no blend mode either.
+  - Event-hero titles/beats and the home hero decoration get their own layers
+    (`will-change`), so fading/moving them with `--p` no longer repaints drop-shadows.
+  - WebGL canvases are premultiplied (`premultipliedAlpha: true`); shaders that draw to the
+    canvas end with `CANVAS_OUT` (`src/scripts/three/canvasOut.ts`) so colours stay identical.
+  - `waveEdge.ts` no longer reads layout in the ticker (cached in scroll/pointer handlers).
+  - 3D scenes tick on `gsap.ticker` right after Lenis (one frame callback, same scroll value).
+  - Hidden diagnostics: `?perf` shows a frame meter; `?perf&off=grain,3d,lenis,ph,cursor,rules,reveals`
+    switches suspects off (kept for the tab; `?perf=0` resets). See `src/scripts/perf.ts`.
+  - Also check: macOS **Low Power Mode** caps Safari's animations at 30 fps (Chrome/Opera don't).
+- **Failed Vercel deploy of `5c8058a`** (teammate's commit): failed in the same second it
+  started, with no build; the commit builds fine. Most likely Vercel refusing a commit author
+  who isn't a member of the Vercel project. Redeploying (or pushing from an account that is)
+  publishes it.
+- **Admin temporarily open** (no keyword) while the committee sets it up:
+  `src/server/admin/open.ts` → `ADMIN_OPEN`. Red banner on every admin page. Set it to
+  `false` and set `ADMIN_KEY` before ticket sales open. `/admin` and `/api/` are now in robots.txt.
+
 ---
 
 ## 2. How the main pieces work (short version)
@@ -102,6 +129,7 @@ Source: `docs/IFF 21 Pleno 1.pdf`.
 | One big hitch when swiping fast down the home page | Mid-range Android | Film strip was built when it neared the screen, mid-scroll | Build it while the browser is idle (or behind the loading screen) |
 | Film strip much laggier than the hero | Mid-range Android | Changing `data-theme` on `<body>` with an animated colour transition restyled the whole page every frame; the off-screen hero also redrew on every theme change | Re-theme only the strip's stage; ignore those changes for other scenes |
 | Fans "like a jet" | Windows laptop | Full-resolution rendering at 144 Hz | Render at dot resolution; 60 fps cap |
+| Choppy animation, smooth in Opera/Chrome | Mac (Safari) | CSS filters/masks/blend modes repainted on the CPU every frame; full-screen multiply grain | Change filtered things in steps or on their own layers; no full-screen blend modes (see 1 Dec 2026) |
 | Lag right after testing | MacBook Air | Thermal throttling (fanless) after many test runs | Not a site bug; re-test when cool |
 
 ### Measuring

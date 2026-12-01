@@ -16,6 +16,7 @@ import {
   type Camera,
   type Object3D,
 } from 'three';
+import gsap from 'gsap';
 import { halftoneFragment, halftoneVertex } from './halftoneShader';
 
 export const cssVar = (el: Element, name: string) => getComputedStyle(el).getPropertyValue(name).trim();
@@ -32,7 +33,7 @@ export function createRenderer(host: HTMLElement, { preserve = false, maxDpr = 1
     canvas,
     alpha: true,
     antialias,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true, // see CANVAS_OUT in ./canvasOut.ts
     preserveDrawingBuffer: preserve,
     powerPreference: 'high-performance',
   });
@@ -103,7 +104,11 @@ export function createHalftonePass(renderer: WebGLRenderer, dpr: number, opts: H
 }
 
 /**
- * requestAnimationFrame loop for the 3D scenes:
+ * Frame loop for the 3D scenes. It runs on GSAP's ticker, the same frame
+ * callback as Lenis and ScrollTrigger (Lenis is first in it, see engine.ts),
+ * so a scene always reads this frame's scroll position. With its own
+ * requestAnimationFrame it could read the scroll one frame late, which
+ * Safari's uneven frame timing turned into visible judder (Dec 2026).
  *   - capped at maxFps (default 60). On 120/144 Hz screens this halves the GPU
  *     work; the animations are time-based, so motion stays as smooth
  *   - onSlow() fires when the average frame time stays over budget (~45 fps)
@@ -132,7 +137,6 @@ export const ease = (rate: number, dtMs: number) => 1 - Math.pow(1 - rate, Math.
 export function frameLoop(render: (dtMs: number) => void, { maxFps = 60, onSlow }: { maxFps?: number; onSlow?: () => void } = {}) {
   const interval = 1000 / maxFps;
   const WINDOW = 60; // frames averaged
-  let raf = 0;
   let running = false;
   let last = 0; // cadence anchor
   let prevRender = 0; // for measuring real frame times
@@ -140,9 +144,9 @@ export function frameLoop(render: (dtMs: number) => void, { maxFps = 60, onSlow 
   let sum = 0;
   let count = 0;
   let slowWindows = 0;
-  const tick = (now: number) => {
+  const tick = (time: number) => {
     if (!running) return;
-    raf = requestAnimationFrame(tick);
+    const now = time * 1000;
     const elapsed = now - last;
     // Skip only refreshes that are clearly too soon (120/144 Hz). A loose
     // threshold matters: Safari's frame timestamps jitter by a few ms, and a
@@ -169,15 +173,16 @@ export function frameLoop(render: (dtMs: number) => void, { maxFps = 60, onSlow 
     start() {
       if (running) return;
       running = true;
-      last = performance.now() - interval;
-      prevRender = performance.now();
-      warmUntil = performance.now() + 2000;
+      const now = gsap.ticker.time * 1000;
+      last = now - interval;
+      prevRender = now;
+      warmUntil = now + 2000;
       sum = count = slowWindows = 0;
-      raf = requestAnimationFrame(tick);
+      gsap.ticker.add(tick);
     },
     stop() {
       running = false;
-      cancelAnimationFrame(raf);
+      gsap.ticker.remove(tick);
     },
   };
 }

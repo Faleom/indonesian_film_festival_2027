@@ -1,9 +1,11 @@
 ---
 /**
  * Home hero. Static by default (title + image; looping video on phones).
- * On desktop with motion on, the loader pins it and the halftone camera
- * made of dots turns, explodes and reassembles into the festival title as
- * you scroll (scripts/three/heroScene.ts).
+ * With motion on and WebGL, it becomes a sideways reel like the event pages:
+ * swiping (or the arrow buttons / arrow keys) scrolls .event-reel__scroll
+ * horizontally, and the halftone camera turns, explodes and reassembles into
+ * the festival title as it moves (scripts/three/heroSceneSolid.ts,
+ * scripts/three/eventReel.ts). Vertical page scrolling stays free.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +21,7 @@ import WaveEdge from '../ui/WaveEdge.astro';
 import { getMedia, mediaExists } from '../../lib/media';
 
 const page = pages.home;
+const reel = pages.event.reel;
 const model = fs.existsSync(path.join(process.cwd(), 'public/models/camera.glb')) ? '/models/camera.glb' : undefined;
 // Full-screen video printed behind the camera (WebGL); a moving pattern until the file exists.
 const bgEntry = getMedia('hero-bg-video');
@@ -39,6 +42,8 @@ const meta = [
 ];
 ---
 
+<div class="event-reel home-reel" data-event-reel>
+<div class="event-reel__scroll" data-event-scroll tabindex="0" aria-label={reel.label.replace('{event}', `${site.edition} ${site.name}`)}>
 <section
   class="hero3d"
   data-halftone-3d="hero"
@@ -128,13 +133,23 @@ const meta = [
           <Button href="#festival-journey" variant="ghost">Explore the events</Button>
         </div>
       </div>
-      <p class="hero3d__cue" aria-hidden="true">Scroll to print <span>↓</span></p>
     </div>
+    <!-- Reel controls: the hint fades once the reel starts moving. -->
+    <button type="button" class="event-reel__arrow event-reel__arrow--prev" data-reel-prev aria-label={reel.prev}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="event-reel__arrow event-reel__arrow--next" data-reel-next aria-label={reel.next}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <p class="event-reel__hint" aria-hidden="true">{reel.hint}</p>
     <!-- Rolling wave where the hero meets the next section (follows the pointer) -->
     <WaveEdge class="hero3d__edge" />
   </div>
 </section>
+</div>
+</div>
 
 <script>
   import '../../scripts/three/loader';
+  import '../../scripts/three/eventReel';
 </script>

@@ -61,7 +61,7 @@ export const eventHref = (event: EventEntry) => `/${event.data.slug}`;
 
 /**
  * The main call to action for an event: tickets (shop.json has ticket types
- * for it), "Submit your film" for the SFC, a booking email for schools.
+ * for it), a booking email for schools. (The SFC uses eventCtas() below.)
  * An absolute events.json `ticketUrl` (an external box office) wins.
  */
 export function eventCta(event: EventEntry): { href: string; label: string; external: boolean } {
@@ -69,9 +69,24 @@ export function eventCta(event: EventEntry): { href: string; label: string; exte
   const url = event.data.ticketUrl;
   if (/^https?:\/\//.test(url)) return { href: url, label: cta.tickets, external: true };
   if (shopFile.tickets.some((t) => t.event === event.id)) return { href: `/tickets#${event.id}`, label: cta.tickets, external: false };
-  if (event.id === 'sfc') return { href: '/sfc#submit', label: cta.sfc, external: false };
   if (event.id === 'edu') return { href: `mailto:${siteFile.email}?subject=${encodeURIComponent(cta.eduSubject)}`, label: cta.edu, external: false };
   return { href: '/tickets', label: cta.tickets, external: false };
+}
+
+/**
+ * The hero's call-to-action buttons. The SFC gets two: FilmFreeway and the
+ * Google Form (site.json sfcSubmitLinks); every other event gets eventCta().
+ */
+export function eventCtas(event: EventEntry): { href: string; label: string; external: boolean }[] {
+  if (event.id === 'sfc') {
+    const cta = pagesFile.event.cta;
+    const links = siteFile.sfcSubmitLinks;
+    return [
+      { href: links.filmFreeway, label: cta.sfcFilmFreeway, external: true },
+      { href: links.googleForm, label: cta.sfcGoogleForm, external: true },
+    ];
+  }
+  return [eventCta(event)];
 }
 export const filmHref = (film: FilmEntry) => `/films/${film.id}`;
 

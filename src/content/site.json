@@ -13,6 +13,10 @@
   "loadingLabel": "Now printing",
   "ticketUrl": "/tickets",
   "ticketsComingSoon": "Tickets aren't on sale yet. Check back soon!",
+  "sfcSubmitLinks": {
+    "filmFreeway": "https://filmfreeway.com/21stIndonesianFilmFestival",
+    "googleForm": "https://forms.gle/vf4yQnW7oTWVFWbh9"
+  },
   "email": "hello@example.com",
   "description": "The 21st Indonesian Film Festival: a non-profit, student-run celebration of Indonesian cinema in Melbourne.",
   "previousEdition": "20th IFF (2026): Arunika, The Ascending Light of Cinema",
@@ -46,7 +50,7 @@
     },
     {
       "label": "TikTok",
-      "href": "#"
+      "href": "https://www.tiktok.com/@iffaustralia"
     },
     {
       "label": "Facebook",

@@ -264,6 +264,8 @@
     "cta": {
       "tickets": "Get tickets",
       "sfc": "Submit your film",
+      "sfcFilmFreeway": "Submit on FilmFreeway",
+      "sfcGoogleForm": "Submit via Google Form",
       "edu": "Book for your school",
       "eduSubject": "Educational Screening booking"
     },
@@ -342,7 +344,7 @@
   "sfcSubmit": {
     "kicker": "Enter the competition",
     "title": "Submit your film",
-    "intro": "Upload your film to YouTube or Vimeo (public or unlisted), paste the link, fill in the details and pay the entry fee. No big uploads needed.",
+    "intro": "Submit your short film through FilmFreeway or our Google Form, whichever suits you. There is a {fee} entry fee for each film you submit.",
     "soon": "Submissions open on {opens}.",
     "closed": "Submissions are closed. Thank you to everyone who entered!",
     "fee": "Entry fee",

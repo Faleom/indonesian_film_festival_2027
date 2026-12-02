@@ -169,7 +169,7 @@
     "sku": "sfc-entry",
     "name": "Short Film Competition entry",
     "entryFee": 1500,
-    "feeNote": "Entry fee per film (amount TBC).",
+    "feeNote": "Charged per film submission.",
     "opens": "2026-11-02",
     "closes": "2027-02-08"
   }

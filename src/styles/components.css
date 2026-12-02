@@ -844,6 +844,47 @@ textarea.field__input { min-height: 8rem; resize: vertical; }
   .hero3d__crops { display: none; }
 }
 
+/* Sideways reel (HomeHero inside .event-reel, same as the event pages):
+   the hero is 360% wide and its stage sticks to the left while
+   .event-reel__scroll scrolls horizontally. Page scrolling stays vertical. */
+.home-reel .hero3d.is-3d {
+  flex: 0 0 360%;
+  min-width: 0;
+  height: auto;
+  position: relative;
+}
+.home-reel .hero3d.is-3d .hero3d__stage {
+  left: 0;
+  top: auto;
+  width: 100cqw;
+}
+.home-reel .event-reel__arrow,
+.home-reel .event-reel__hint { display: none; }
+.home-reel .hero3d.is-3d .event-reel__arrow { display: grid; }
+.home-reel .hero3d.is-3d .event-reel__hint {
+  display: block;
+  opacity: clamp(0, calc(1 - var(--hero-p, 0) * 20), 1);
+}
+
+/* Keep the overlay text and reel arrows clear of the print marks on the
+   sides (.hero3d__side sits at --side-x from the edge, about 2.5rem wide). */
+.hero3d { --side-x: clamp(1.5rem, 4vw, 4rem); --side-clear: calc(var(--side-x) + 4rem); }
+@media (min-width: 768px) {
+  .hero3d.is-3d .hero3d__overlay { padding-inline: var(--side-clear); }
+  .home-reel .event-reel__arrow--prev { left: var(--side-clear); }
+  .home-reel .event-reel__arrow--next { right: var(--side-clear); }
+  .home-reel .event-reel__hint { right: calc(var(--side-clear) + 4.5rem); }
+}
+/* A soft paper halo so the intro and kicker read over the clippings and dots. */
+.hero3d__overlay .kicker,
+.hero3d__bottom p {
+  text-shadow:
+    0 0 2px var(--c-offwhite),
+    0 0 6px var(--c-offwhite),
+    0 0 12px var(--c-offwhite),
+    0 0 20px var(--c-offwhite);
+}
+
 /* Static camera shown while the 3D scene loads. */
 .hero3d.is-3d .hero3d__poster {
   display: block;
@@ -1050,6 +1091,34 @@ html[data-motion='on'] .strip3d.is-live:not(.has-interacted) .strip3d__hint-hand
   color: var(--c-text-accent);
 }
 .strip3d__timecode::before { content: '● REC  '; color: var(--c-primary); }
+
+/* Legibility over the film strip: a soft paper halo behind the small type,
+   and a paper outline plus an offset print shadow in the event colour on the
+   big name, so it reads like a two-colour riso print over the frames. */
+.strip3d__hud .kicker,
+.strip3d__segments li,
+.strip3d__panel .kicker,
+.strip3d__panel p,
+.strip3d__timecode {
+  text-shadow:
+    0 0 2px var(--c-offwhite),
+    0 0 6px var(--c-offwhite),
+    0 0 12px var(--c-offwhite),
+    0 0 20px var(--c-offwhite);
+}
+.strip3d__panel p:not(.kicker):not(.strip3d__meta) { font-weight: 500; }
+.strip3d__name {
+  text-shadow:
+    -2px -2px 0 var(--c-offwhite),
+    2px -2px 0 var(--c-offwhite),
+    -2px 2px 0 var(--c-offwhite),
+    2px 2px 0 var(--c-offwhite),
+    0 -3px 0 var(--c-offwhite),
+    0 3px 0 var(--c-offwhite),
+    -3px 0 0 var(--c-offwhite),
+    3px 0 0 var(--c-offwhite),
+    7px 7px 0 var(--c-primary);
+}
 
 /* ---------- Sponsor marquee (SponsorStrip variant="marquee") ----------
  * Without motion (no JS, reduced motion) it's a native sideways-scrolling row

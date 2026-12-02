@@ -185,7 +185,13 @@ export async function mountHero(host: HTMLElement, opts: HeroOptions): Promise<S
   window.addEventListener('pointermove', onPointer, { passive: true });
 
   /** Progress through the pinned (sticky) hero: 0 at top, 1 when it unpins. */
+  const reelScroll = host.closest<HTMLElement>('[data-event-scroll]');
   const progress = () => {
+    // Sideways reel (HomeHero inside .event-reel__scroll): progress = horizontal scroll.
+    if (reelScroll) {
+      const span = host.offsetWidth - reelScroll.clientWidth;
+      return span > 0 ? clamp01(reelScroll.scrollLeft / span) : 0;
+    }
     const r = host.getBoundingClientRect();
     const span = r.height - stage.offsetHeight; // not innerHeight (iOS toolbar)
     return span > 0 ? clamp01(-r.top / span) : 0;

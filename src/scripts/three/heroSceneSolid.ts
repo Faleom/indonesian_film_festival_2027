@@ -246,7 +246,13 @@ export async function mountHeroSolid(host: HTMLElement, opts: HeroOptions): Prom
   // Pinned span = section height minus the sticky stage (100svh). Not
   // innerHeight: on iPhone it changes while the toolbar slides away mid-scroll,
   // which made the progress (and the camera) jump back and forth.
+  const reelScroll = host.closest<HTMLElement>('[data-event-scroll]');
   const progress = () => {
+    // Sideways reel (HomeHero inside .event-reel__scroll): progress = horizontal scroll.
+    if (reelScroll) {
+      const span = host.offsetWidth - reelScroll.clientWidth;
+      return span > 0 ? clamp01(reelScroll.scrollLeft / span) : 0;
+    }
     const r = host.getBoundingClientRect();
     const span = r.height - stage.offsetHeight;
     return span > 0 ? clamp01(-r.top / span) : 0;

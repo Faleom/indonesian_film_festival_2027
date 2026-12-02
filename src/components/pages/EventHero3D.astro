@@ -15,7 +15,7 @@ import Button from '../ui/Button.astro';
 import Kicker from '../typography/Kicker.astro';
 import DisplayTitle from '../typography/DisplayTitle.astro';
 import pages from '../../content/pages.json';
-import { eventCta, type EventEntry } from '../../lib/content';
+import { eventCtas, type EventEntry } from '../../lib/content';
 
 interface Props {
   event: EventEntry;
@@ -24,7 +24,7 @@ interface Props {
 
 const { event, hasLineup } = Astro.props;
 const e = event.data;
-const cta = eventCta(event);
+const ctas = eventCtas(event);
 const reel = pages.event.reel;
 ---
 
@@ -46,7 +46,7 @@ const reel = pages.event.reel;
         ]}
       >
         <Fragment slot="actions">
-          <Button href={cta.href} external={cta.external}>{cta.label}</Button>
+          {ctas.map((cta) => <Button href={cta.href} external={cta.external}>{cta.label}</Button>)}
           {hasLineup && <Button href="#lineup" variant="ghost">{e.lineupTitle}</Button>}
         </Fragment>
       </Hero>
@@ -90,7 +90,7 @@ const reel = pages.event.reel;
               <div><dt>Venue</dt><dd>{e.venue}</dd></div>
             </dl>
             <div class="ev3d__actions">
-              <Button href={cta.href} external={cta.external}>{cta.label}</Button>
+              {ctas.map((cta) => <Button href={cta.href} external={cta.external}>{cta.label}</Button>)}
               {hasLineup && <Button href="#lineup" variant="ghost">{e.lineupTitle}</Button>}
             </div>
           </div>

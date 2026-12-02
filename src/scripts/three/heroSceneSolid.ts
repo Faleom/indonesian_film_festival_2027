@@ -216,24 +216,38 @@ export async function mountHeroSolid(host: HTMLElement, opts: HeroOptions): Prom
     const freeTop = kicker ? kicker.bottom - stageTop + 16 : 0;
     const freeBottom = bottom ? bottom.top - stageTop - 16 : height;
     const freeHalf = Math.max(80, freeBottom - freeTop) / 2 / cssPerWorld;
-    uniforms.uCamScale.value = Math.min((freeHalf * 1.8) / cam.height, (halfH * 1.55) / cam.height, (halfW * 0.82) / cam.radius);
+    // Camera fills the whole free band (it already keeps 16px off the text).
+    uniforms.uCamScale.value = Math.min((freeHalf * 2.05) / cam.height, (halfH * 1.75) / cam.height, (halfW * 0.86) / cam.radius);
     uniforms.uCamOffset.value.set(0, (height / 2 - (freeTop + freeBottom) / 2) / cssPerWorld, 0);
     pivot.scale.setScalar(uniforms.uCamScale.value);
     pivot.position.copy(uniforms.uCamOffset.value);
     backdrop.setTextBand((height - freeBottom) / height);
+    // The reel arrows/hint (HomeHero) sit in the middle of this free band.
+    host.style.setProperty('--band-y', `${Math.round((freeTop + freeBottom) / 2)}px`);
+    host.style.setProperty('--band-top', `${Math.round(freeTop)}px`);
 
-    // Portrait (phones): the title is width-bound, so let it run almost edge to
-    // edge and centre it in the free band with the camera. Landscape keeps the
-    // layout above.
-    if (camera.aspect < 1) {
-      const portraitHalf = Math.min(halfW * 0.98, (freeHalf * 0.9) / title.aspect);
-      uniforms.uTitleHalf.value = portraitHalf;
-      uniforms.uTitleDotPx.value = title.step * portraitHalf * pxPerWorld * 1.12;
-      uniforms.uTitleOffset.value.set(0, uniforms.uCamOffset.value.y);
+    // The finished title sits in the same free band as the camera (between the
+    // kicker and the intro text), so it never lands on the paragraph, on any
+    // screen. Portrait (phones) lets it run almost edge to edge; landscape keeps
+    // some side margin. Its half-height (titleHalf * aspect) fits the band.
+    let sideFit = camera.aspect < 1 ? 0.98 : 0.94;
+    // Tablets/laptops: the reel arrows sit level with the title, so fit it
+    // between them (phones move the arrows above the title instead).
+    const prevArrow = host.querySelector('.event-reel__arrow--prev');
+    if (prevArrow && matchMedia('(min-width: 768px)').matches) {
+      const clear = prevArrow.getBoundingClientRect().right - stage.getBoundingClientRect().left + 14;
+      if (clear > 0 && clear < width / 3) sideFit = Math.min(sideFit, 1 - (2 * clear) / width);
     }
+    const fitHalf = Math.min(halfW * sideFit, (freeHalf * 1.0) / title.aspect, (halfH * 0.75) / title.aspect);
+    uniforms.uTitleHalf.value = fitHalf;
+    uniforms.uTitleDotPx.value = title.step * fitHalf * pxPerWorld * 1.12;
+    uniforms.uTitleOffset.value.set(0, uniforms.uCamOffset.value.y);
   };
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
+  // The free band depends on the intro text too (late web fonts can re-wrap it).
+  const introBlock = host.querySelector('.hero3d__bottom');
+  if (introBlock) ro.observe(introBlock);
   resize();
 
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };

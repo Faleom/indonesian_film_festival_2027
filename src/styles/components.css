@@ -857,9 +857,50 @@ textarea.field__input { min-height: 8rem; resize: vertical; }
   left: 0;
   top: auto;
   width: 100cqw;
+  /* Fits the screen under the site header, so the intro and buttons are
+     always in view (same as the event page reels). */
+  height: calc(100vh - var(--header-h, 8.25rem));
+  height: calc(100svh - var(--header-h, 8.25rem));
+  min-height: 30rem;
 }
 .home-reel .event-reel__arrow,
 .home-reel .event-reel__hint { display: none; }
+/* Arrows + hint sit in the middle of the free picture band above the intro
+   (--band-y, measured by heroSceneSolid.ts), never on the text. */
+.home-reel .event-reel__arrow,
+.home-reel .event-reel__hint { top: var(--band-y, 38%); margin-top: -1.625rem; }
+.home-reel .event-reel__hint { margin-top: 0; }
+/* Tablets and laptops: less empty paper under the buttons, more room for the
+   camera and title (the wave edge still sits under the buttons). */
+@media (min-width: 768px) {
+  .home-reel .hero3d.is-3d .hero3d__overlay { padding-block: 1.75rem 6rem; }
+}
+/* Laptops and wider: intro and buttons share one row (never wrap under it),
+   and the side margin only adds what the centred container doesn't already
+   give, so the free band for the camera/title stays as tall as possible. */
+@media (min-width: 1024px) {
+  .home-reel .hero3d.is-3d .hero3d__overlay {
+    padding-inline: max(3rem, calc(var(--side-clear) - max(0px, (100cqw - 90rem) / 2)));
+  }
+}
+@media (min-width: 1280px) {
+  .home-reel .hero3d.is-3d .hero3d__bottom { flex-wrap: nowrap; gap: 2.5rem; }
+  .home-reel .hero3d.is-3d .hero3d__bottom > :first-child { flex: 1 1 auto; max-width: 60ch; }
+  .home-reel .hero3d.is-3d .hero3d__bottom p { font-size: clamp(1rem, 0.55rem + 0.6vw, 1.2rem); line-height: 1.55; }
+  .home-reel .hero3d.is-3d .hero3d__bottom > :last-child { flex: 0 0 auto; flex-wrap: nowrap; }
+}
+/* Phones: smaller intro and tighter bottom so the camera and title get room. */
+@media (max-width: 767px) {
+  .hero3d.is-3d .hero3d__overlay { padding-block: 1.25rem 4.5rem; }
+  .hero3d.is-3d .hero3d__bottom { gap: 0.9rem; }
+  .hero3d.is-3d .hero3d__bottom p { font-size: 0.95rem; line-height: 1.5; }
+  .hero3d.is-3d .hero3d__bottom .btn { padding-inline: 0.9rem; font-size: 0.8rem; }
+  /* The title runs edge to edge here: arrows go to the top of the band, above it. */
+  .home-reel .event-reel__arrow,
+  .home-reel .event-reel__hint { top: calc(var(--band-top, 30%) + 1.75rem); }
+  .home-reel .event-reel__arrow { width: 2.5rem; height: 2.5rem; margin-top: 0; }
+  .home-reel .event-reel__hint { right: 3.75rem; max-width: 8.5rem; transform: none; margin-top: 0.15rem; }
+}
 .home-reel .hero3d.is-3d .event-reel__arrow { display: grid; }
 .home-reel .hero3d.is-3d .event-reel__hint {
   display: block;
